@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فيلفانا — تطبيق مقدم الخدمة (نموذج تجريبي)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0F2C5E;--blue:#1E4FA3;--gold:#D9B566;--maroon:#852132;--silver:#D3D7DD;
+    --bg:#EEF2F8;--ink:#0F2C5E;--muted:#6B7688;--ok:#2CC4A0;--warn:#F4A62A;--info:#5B9BE6;--line:#E2E8F2}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:"Cairo",system-ui,sans-serif;background:#1b2434;color:var(--ink);min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;padding:24px 12px 60px}
+  .stageTitle{color:#cdd6e6;text-align:center;margin-bottom:16px}
+  .stageTitle h1{font-size:20px;font-weight:800;color:#fff}.stageTitle p{font-size:13px;color:#9fb0c8;margin-top:4px}
+  .phone{width:390px;max-width:94vw;height:800px;max-height:86vh;background:var(--bg);border-radius:38px;
+    box-shadow:0 30px 70px rgba(0,0,0,.45);position:relative;overflow:hidden;border:10px solid #0b1424}
+  .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:150px;height:26px;background:#0b1424;border-radius:0 0 16px 16px;z-index:40}
+  .screens{position:absolute;inset:0}
+  .screen{position:absolute;inset:0;display:none;flex-direction:column;background:var(--bg)}
+  .screen.active{display:flex}
+  .scroll{flex:1;overflow-y:auto;padding:0 0 86px}.scroll::-webkit-scrollbar{width:0}
+  .status{height:34px;display:flex;align-items:center;justify-content:space-between;padding:6px 20px 0;font-size:12px;color:var(--navy);font-weight:700}
+  .appbar{background:var(--navy);color:#fff;padding:10px 16px 14px;display:flex;align-items:center;gap:12px}
+  .appbar .sym{height:26px}.appbar h2{font-size:16px;font-weight:700;flex:1}
+  .iconbtn{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.12);color:#fff;border:0;cursor:pointer;position:relative}
+  .iconbtn .dot{position:absolute;top:7px;left:8px;width:8px;height:8px;background:var(--gold);border-radius:50%}
+  .pad{padding:16px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+  .muted{color:var(--muted)}.center{text-align:center}
+  h3{font-size:16px;font-weight:700;margin:2px 0 10px}
+  .btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;text-align:center;text-decoration:none}
+  .btn-primary{background:var(--blue);color:#fff}.btn-gold{background:var(--gold);color:var(--navy)}
+  .btn-ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+  .btn-ok{background:var(--ok);color:#fff}.btn-dark{background:var(--navy);color:#fff}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700}
+  .chip.new{background:#FEF0DC;color:#9a6b12}.chip.go{background:#E4EEFB;color:var(--blue)}
+  .chip.ok{background:#DBF6EF;color:#0f8a6e}.chip.red{background:#FBE4E7;color:var(--maroon)}
+  .field{margin-bottom:14px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:var(--navy)}
+  .input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px;font-family:inherit;font-size:14px;background:#fff}
+  .row{display:flex;gap:10px}.grow{flex:1}
+  .seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .seg div{flex:1;text-align:center;padding:12px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
+  .seg div.on{background:var(--navy);color:#fff}
+  .tabbar{position:absolute;bottom:0;left:0;right:0;height:72px;background:#fff;border-top:1px solid var(--line);display:flex;z-index:30;padding-bottom:6px}
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--muted);cursor:pointer;font-weight:700}
+  .tab.on{color:var(--blue)}.tab svg{width:22px;height:22px}
+  .ir{display:flex;justify-content:space-between;padding:9px 0;font-size:14px;border-bottom:1px dashed var(--line)}
+  .ir.total{border:0;font-weight:800;font-size:16px;color:var(--navy);padding-top:12px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+  .stat b{font-size:22px;color:var(--navy);display:block}.stat small{color:var(--muted);font-size:12px}
+  .job{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 16px 10px;cursor:pointer}
+  .stars{color:var(--gold);font-size:14px;letter-spacing:2px}
+  .otp{display:flex;gap:10px;direction:ltr;justify-content:center;margin:18px 0}
+  .otp input{width:46px;height:56px;border:1.5px solid var(--line);border-radius:12px;text-align:center;font-size:22px;font-weight:800;color:var(--navy)}
+  .otp input:first-child{border-color:var(--blue)}
+  .toggle{width:52px;height:30px;border-radius:999px;background:var(--ok);position:relative;cursor:pointer}
+  .toggle::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff}
+  .list-dot{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#33415c;margin-bottom:7px}
+  .list-dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:7px;flex:none}
+  .pill{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;margin:0 0 6px 6px}
+  .picker{position:fixed;top:16px;left:16px;z-index:100;background:#101a2e;color:#cdd6e6;border:1px solid #2a3a57;border-radius:14px;padding:12px;width:190px;font-size:12px}
+  .picker b{color:#fff;display:block;margin-bottom:8px;font-size:13px}
+  .picker a{display:block;color:#aebbd2;text-decoration:none;padding:5px 7px;border-radius:8px;cursor:pointer}
+  .picker a:hover{background:#1b2a46;color:#fff}
+  @media(max-width:1100px){.picker{position:static;width:390px;max-width:94vw;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:4px}.picker b{width:100%}.picker a{padding:4px 8px}}
+</style>
+</head>
+<body>
+<div class="picker">
+  <b>شاشات تطبيق مقدم الخدمة</b>
+  <a data-goto="login">● تسجيل الدخول</a>
+  <a data-goto="otp">● رمز التحقق</a>
+  <a data-goto="register">● التسجيل والمستندات</a>
+  <a data-goto="pending">● بانتظار الاعتماد</a>
+  <a data-goto="dashboard">● الرئيسية</a>
+  <a data-goto="offer">● طلب جديد</a>
+  <a data-goto="job">● تفاصيل المهمة</a>
+  <a data-goto="quote">● إرسال السعر</a>
+  <a data-goto="complete">● إنهاء العمل</a>
+  <a data-goto="earnings">● الأرباح</a>
+  <a data-goto="ratings">● التقييمات</a>
+  <a data-goto="account">● حسابي</a>
+</div>
+<div class="stageTitle"><h1>فيلفانا — تطبيق مقدم الخدمة</h1><p>نموذج تفاعلي · اضغط على العناصر للتنقل · الهوية المعتمدة v2.0</p></div>
+<div class="phone"><div class="notch"></div><div class="screens">
+
+  <!-- LOGIN -->
+  <section class="screen active" id="login">
+    <div class="status"><span>9:41</span><span>●●● ⌁ ▮</span></div>
+    <div class="scroll pad">
+      <div style="text-align:center;margin:26px 0 20px"><img src="brand/velvana-logo-light.svg" style="height:32px"></div>
+      <div class="center" style="margin-bottom:22px"><span class="chip go">بوابة مقدمي الخدمة</span></div>
+      <h3>تسجيل الدخول</h3>
+      <p class="muted" style="font-size:13px;margin-bottom:18px">أدخل رقم جوالك المسجّل ليصلك رمز التحقق.</p>
+      <div class="field"><label>رقم الجوال</label><div class="input" style="display:flex;gap:10px;direction:ltr"><span class="muted">+966</span><span>5X XXX XXXX</span></div></div>
+      <a class="btn btn-primary" data-goto="otp">إرسال الرمز</a>
+      <p class="center muted" style="font-size:13px;margin-top:18px">مزوّد جديد؟ <b style="color:var(--blue)" data-goto="register">سجّل الآن</b></p>
+    </div>
+  </section>
+
+  <!-- OTP -->
+  <section class="screen" id="otp">
+    <div class="status"><span>9:41</span><span>●●● ⌁ ▮</span></div>
+    <div class="appbar" style="background:transparent;color:var(--navy)"><button class="iconbtn" style="background:var(--bg);color:var(--navy)" data-goto="login">→</button></div>
+    <div class="scroll pad">
+      <h3>رمز التحقق</h3><p class="muted" style="font-size:13px">أدخل الرمز المرسل إلى جوالك.</p>
+      <div class="otp"><input value="7"><input value="2"><input value="9"><input value=""><input value=""><input value=""></div>
+      <a class="btn btn-primary" data-goto="dashboard">تأكيد</a>
+    </div>
+  </section>
+
+  <!-- REGISTER -->
+  <section class="screen" id="register">
+    <div class="status"><span>9:41</span><span>●●● ⌁ ▮</span></div>
+    <div class="appbar"><button class="iconbtn" data-goto="login">→</button><h2>تسجيل مقدم خدمة</h2></div>
+    <div class="scroll pad">
+      <div class="row" style="margin-bottom:14px">
+        <div class="stat grow" style="padding:8px"><b style="font-size:14px;color:var(--blue)">1</b><small>البيانات</small></div>
+        <div class="stat grow" style="padding:8px"><b style="font-size:14px">2</b><small>الخدمات</small></div>
+        <div class="stat grow" style="padding:8px"><b style="font-size:14px">3</b><small>المستندات</small></div>
+      </div>
+      <div class="field"><label>اسم المنشأة / الاسم التجاري</label><div class="input muted">مؤسسة أحمد لخدمات السيارات</div></div>
+      <div class="field"><label>طريقة تقديم الخدمة</label><div class="seg"><div class="on">زيارة</div><div>ورشة</div><div>الاثنتان</div></div></div>
+      <div class="field"><label>الخدمات التي أقدّمها</label>
+        <div><span class="pill">غسيل ✓</span><span class="pill">السمكرة ✓</span><span class="pill">الميكانيكا ✓</span><span class="pill">+ إضافة</span></div>
+      </div>
+      <div class="field"><label>الأحياء المغطّاة</label><div><span class="pill">الروضة</span><span class="pill">السلامة</span><span class="pill">+ إضافة</span></div></div>
+      <div class="field"><label>المستندات</label>
+        <div class="card" style="padding:10px"><div class="ir">📄 السجل / الهوية<span class="chip ok">مرفوع</span></div><div class="ir" style="border:0">🏦 الآيبان<span class="chip new">مطلوب</span></div></div>
+      </div>
+    </div>
+    <div style="position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px"><a class="btn btn-primary" data-goto="pending">إرسال للمراجعة</a></div>
+  </section>
+
+  <!-- PENDING -->
+  <section class="screen" id="pending">
+    <div class="status"><span>9:41</span><span>●●● ⌁ ▮</span></div>
+    <div class="scroll pad center" style="display:flex;flex-direction:column;justify-content:center;align-items:center">
+      <div style="width:84px;height:84px;border-radius:50%;background:#FEF0DC;display:grid;place-items:center;font-size:38px;margin-bottom:16px">⏳</div>
+      <h3>طلبك قيد المراجعة</h3>
+      <p class="muted" style="font-size:14px;max-width:270px">يراجع فريق فيلفانا بياناتك ومستنداتك، وسيصلك إشعار عند الاعتماد لتبدأ باستقبال الطلبات.</p>
+      <a class="btn btn-ghost" style="width:220px;margin-top:22px" data-goto="dashboard">عرض كمعتمد (تجريبي)</a>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="screen" id="dashboard">
+    <div class="status"><span>9:41</span><span>●●● ⌁ ▮</span></div>
+    <div class="appbar"><img class="sym" src="brand/velvana-symbol-small-light.svg"><div class="grow"><small style="font-size:10px;color:#aebbd2">أهلاً</small><br><b style="font-size:14px">مؤسسة أحمد</b></div>
+      <div style="display:flex;align-items:center;gap:8px"><small style="font-size:11px">متاح</small><div class="toggle"></div></div></div>
+    <div class="scroll pad">
+      <div class="row" style="margin-bottom:12px">
+        <div class="stat grow"><b>3</b><small>مهام اليوم</small></div>
+        <div class="stat grow"><b>640</b><small>أرباح اليوم (ر.س)</small></div>
+        <div class="stat grow"><b>4.9</b><small>التقييم</small></div>
+      </div>
+      <div class="card" style="background:#E4EEFB;border-color:#BFD3F3;margin-bottom:12px" data-goto="offer">
+        <div class="row" style="justify-content:space-between;align-items:center"><b style="color:var(--navy)">🔔 طلب جديد بانتظار ردك</b><span class="chip new">00:42</span></div>
+        <small class="muted">السمكرة والدهان — حي الروضة</small>
+      </div>
+      <h3 style="margin-top:6px">مهام اليوم</h3>
+    </div>
+    <div style="position:absolute;bottom:72px;left:0;right:0;padding:0 0 10px">
+      <div class="job" data-goto="job"><div class="row" style="justify-content:space-between"><b style="color:var(--navy)">الميكانيكا</b><span class="chip go">مقبولة</span></div><small class="muted">ENY-...141 · 11:00 ص · الروضة</small></div>
+      <div class="job" data-goto="complete"><div class="row" style="justify-content:space-between"><b style="color:var(--navy)">غسيل السيارة</b><span class="chip go">قيد التنفيذ</span></div><small class="muted">ENY-...120 · الآن</small></div>
+    </div>
+    <div class="tabbar">
+      <div class="tab on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v10h-5v-6h-2v6H6V11H3z"/></svg>الرئيسية</div>
+      <div class="tab" data-goto="earnings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18v12H3z"/><circle cx="12" cy="13" r="2.5"/></svg>الأرباح</div>
+      <div class="tab" data-goto="ratings"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 7 .8-5 4.5 1.5 7L12 17l-6.5 3.3L7 13.3 2 8.8 9 8z"/></svg>التقييمات</div>
+      <div class="tab" data-goto="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>حسابي</div>
+    </div>
+  </section>
+
+  <!-- OFFER -->
+  <section class="screen" id="offer">
+    <div class="status"><span>9:41</span><span>●●● ⌁ ▮</span></div>
+    <div class="appbar" style="background:var(--navy)"><h2>طلب جديد</h2><span class="chip new">00:38</span></div>
+    <div class="scroll pad">
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><b style="font-size:16px;color:var(--navy)">السمكرة والدهان</b><span class="chip go">عرض سعر</span></div>
+        <div class="ir" style="margin-top:8px"><span class="muted">المكان</span><b>زيارة — حي الروضة</b></div>
+        <div class="ir"><span class="muted">المسافة</span><b>3.2 كم</b></div>
+        <div class="ir"><span class="muted">الموعد</span><b>السبت 10:00 ص</b></div>
+        <div class="ir" style="border:0"><span class="muted">نوع العمل</span><b>خدش / بقعة دهان</b></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <b style="font-size:13px;color:var(--navy)">وصف العميل</b>
+        <p class="muted" style="font-size:13px;margin-top:6px">خدش على الباب الأمامي بحجم كفّ اليد تقريبًا.</p>
+        <div class="row" style="margin-top:8px"><div style="width:60px;height:60px;border-radius:10px;background:var(--bg);display:grid;place-items:center">🖼️</div><div style="width:60px;height:60px;border-radius:10px;background:var(--bg);display:grid;place-items:center">🖼️</div></div>
+      </div>
+      <p class="muted center" style="font-size:12px;margin-top:12px">يظهر رقم العميل وعنوانه الكامل بعد القبول فقط.</p>
+    </div>
+    <div style="position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px">
+      <a class="btn btn-ok" data-goto="job">قبول الطلب</a>
+      <a class="btn btn-ghost" style="margin-top:10px;color:var(--maroon);border-color:var(--maroon)" data-goto="dashboard">رفض</a>
+    </div>
+  </section>
+
+  <!-- JOB -->
+  <section class="screen" id="job">
+    <div class="status"><span>9:41</span><span>●●● ⌁ ▮</span></div>
+    <div class="appbar"><button class="iconbtn" data-goto="dashboard">→</button><h2>المهمة ENY-...142</h2></div>
+    <div class="scroll pad">
+      <span class="chip go" style="margin-bottom:12px">مقبولة</span>
+      <div class="card" style="margin-bottom:12px">
+        <div class="ir"><span class="muted">العميل</span><b>خالد العتيبي</b></div>
+        <div class="ir"><span class="muted">الجوال</span><b style="direction:ltr">+966 55 123 4567 📞</b></div>
+        <div class="ir" style="border:0"><span class="muted">العنوان</span><b>الروضة، شارع الأمير</b></div>
+      </div>
+      <div class="card"><b style="font-size:13px;color:var(--navy)">الخدمة</b><p class="muted" style="font-size:13px;margin-top:6px">السمكرة والدهان — خدش / بقعة دهان (خدمة بعرض سعر).</p></div>
+    </div>
+    <div style="position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px">
+      <a class="btn btn-dark" style="margin-bottom:10px" data-goto="job">أنا في الطريق</a>
+      <a class="btn btn-gold" data-goto="quote">إرسال السعر للعميل</a>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="screen" id="quote">
+    <div class="status"><span>9:41</span><span>●●● ⌁ ▮</span></div>
+    <div class="appbar"><button class="iconbtn" data-goto="job">→</button><h2>إرسال السعر</h2></div>
+    <div class="scroll pad">
+      <p class="muted" style="font-size:13px;margin-bottom:14px">بعد المعاينة، أدخل السعر المتفق عليه ليوافق عليه العميل قبل بدء العمل.</p>
+      <div class="field"><label>السعر المعروض (ر.س)</label><div class="input" style="font-size:20px;font-weight:800;color:var(--navy)">320</div></div>
+      <div class="field"><label>ملاحظة للعميل (اختياري)</label><div class="input" style="min-height:64px" class="muted">يحتاج العمل نصف يوم، والضمان 6 أشهر.</div></div>
+      <div class="card" style="background:#E4EEFB;border-color:#BFD3F3"><small class="muted">لن يبدأ احتساب العمل إلا بعد موافقة العميل على السعر.</small></div>
+    </div>
+    <div style="position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px"><a class="btn btn-primary" data-goto="job">إرسال للعميل</a></div>
+  </section>
+
+  <!-- COMPLETE -->
+  <section class="screen" id="complete">
+    <div class="status"><span>9:41</span><span>●●● ⌁ ▮</span></div>
+    <div class="appbar"><button class="iconbtn" data-goto="dashboard">→</button><h2>إنهاء العمل</h2></div>
+    <div class="scroll pad">
+      <div class="field"><label>قيمة الخدمة (ر.س)</label><div class="input" style="font-size:20px;font-weight:800;color:var(--navy)">320</div><small class="muted">السعر الذي وافق عليه العميل</small></div>
+      <div class="field"><label>صور بعد التنفيذ</label>
+        <div class="row"><div style="width:72px;height:72px;border-radius:12px;background:var(--bg);display:grid;place-items:center">🖼️</div><div style="width:72px;height:72px;border-radius:12px;border:1px dashed var(--blue);color:var(--blue);display:grid;place-items:center;font-size:26px">+</div></div>
+      </div>
+      <div class="field"><label>ملخص العمل المنجز</label><div class="input muted" style="min-height:60px">تمت معالجة الخدش وإعادة الدهان بنجاح...</div></div>
+      <div class="field"><label>طريقة التحصيل</label><div class="seg"><div class="on">نقدًا</div><div>سبق الدفع إلكترونيًا</div></div></div>
+    </div>
+    <div style="position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px"><a class="btn btn-ok" data-goto="dashboard">إنهاء وإصدار الفاتورة</a></div>
+  </section>
+
+  <!-- EARNINGS -->
+  <section class="screen" id="earnings">
+    <div class="status"><span>9:41</span><span>●●● ⌁ ▮</span></div>
+    <div class="appbar"><img class="sym" src="brand/velvana-symbol-small-light.svg"><h2>الأرباح</h2></div>
+    <div class="scroll pad">
+      <div class="card center" style="background:var(--navy);color:#fff;border:0;margin-bottom:12px">
+        <small style="color:#aebbd2">الرصيد المستحق لك</small>
+        <div style="font-size:34px;font-weight:800;margin:6px 0">1,240 <small style="font-size:15px">ر.س</small></div>
+        <small style="color:#aebbd2">يُحوّل أسبوعيًا</small>
+      </div>
+      <div class="row" style="margin-bottom:14px">
+        <div class="stat grow"><b>640</b><small>اليوم</small></div>
+        <div class="stat grow"><b>3,180</b><small>هذا الأسبوع</small></div>
+        <div class="stat grow"><b>14%</b><small>العمولة</small></div>
+      </div>
+      <h3>آخر العمليات</h3>
+      <div class="card" style="padding:4px 14px">
+        <div class="ir"><span>غسيل السيارة<br><small class="muted">اليوم</small></span><b style="color:var(--ok)">+69 ر.س</b></div>
+        <div class="ir"><span>عمولة نقد — الميكانيكا<br><small class="muted">أمس</small></span><b style="color:var(--maroon)">−45 ر.س</b></div>
+        <div class="ir" style="border:0"><span>تحويل أسبوعي<br><small class="muted">السبت</small></span><b class="muted">2,100 ر.س</b></div>
+      </div>
+    </div>
+    <div class="tabbar">
+      <div class="tab" data-goto="dashboard"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v10h-5v-6h-2v6H6V11H3z"/></svg>الرئيسية</div>
+      <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18v12H3z"/><circle cx="12" cy="13" r="2.5"/></svg>الأرباح</div>
+      <div class="tab" data-goto="ratings"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 7 .8-5 4.5 1.5 7L12 17l-6.5 3.3L7 13.3 2 8.8 9 8z"/></svg>التقييمات</div>
+      <div class="tab" data-goto="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>حسابي</div>
+    </div>
+  </section>
+
+  <!-- RATINGS -->
+  <section class="screen" id="ratings">
+    <div class="status"><span>9:41</span><span>●●● ⌁ ▮</span></div>
+    <div class="appbar"><img class="sym" src="brand/velvana-symbol-small-light.svg"><h2>تقييماتي</h2></div>
+    <div class="scroll pad">
+      <div class="card center" style="margin-bottom:12px"><div style="font-size:40px;font-weight:800;color:var(--navy)">4.9</div><div class="stars" style="font-size:20px">★★★★★</div><small class="muted">من 48 تقييمًا</small></div>
+      <div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><b style="color:var(--navy)">خالد العتيبي</b><span class="stars">★★★★★</span></div><p class="muted" style="font-size:13px;margin-top:6px">عمل احترافي وسريع، شكرًا.</p></div>
+      <div class="card"><div class="row" style="justify-content:space-between"><b style="color:var(--navy)">سعد الغامدي</b><span class="stars">★★★★☆</span></div><p class="muted" style="font-size:13px;margin-top:6px">جيد لكن تأخر قليلاً عن الموعد.</p></div>
+    </div>
+    <div class="tabbar">
+      <div class="tab" data-goto="dashboard"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v10h-5v-6h-2v6H6V11H3z"/></svg>الرئيسية</div>
+      <div class="tab" data-goto="earnings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18v12H3z"/><circle cx="12" cy="13" r="2.5"/></svg>الأرباح</div>
+      <div class="tab on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 7 .8-5 4.5 1.5 7L12 17l-6.5 3.3L7 13.3 2 8.8 9 8z"/></svg>التقييمات</div>
+      <div class="tab" data-goto="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>حسابي</div>
+    </div>
+  </section>
+
+  <!-- ACCOUNT -->
+  <section class="screen" id="account">
+    <div class="status"><span>9:41</span><span>●●● ⌁ ▮</span></div>
+    <div class="appbar"><img class="sym" src="brand/velvana-symbol-small-light.svg"><h2>حسابي</h2></div>
+    <div class="scroll pad">
+      <div class="card center" style="margin-bottom:12px"><div style="width:64px;height:64px;border-radius:18px;background:var(--navy);color:#fff;display:grid;place-items:center;margin:0 auto 10px;font-weight:800">أ م</div><b style="color:var(--navy)">مؤسسة أحمد لخدمات السيارات</b><br><span class="chip ok" style="margin-top:6px">معتمد</span></div>
+      <div class="card" style="padding:4px 14px">
+        <div class="ir">🧰 خدماتي ومناطق التغطية</div>
+        <div class="ir">📄 مستنداتي</div>
+        <div class="ir">🏦 الحساب البنكي</div>
+        <div class="ir">📑 اتفاقية مقدم الخدمة</div>
+        <div class="ir" style="border:0;color:var(--maroon)">🗑️ حذف الحساب</div>
+      </div>
+    </div>
+    <div class="tabbar">
+      <div class="tab" data-goto="dashboard"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v10h-5v-6h-2v6H6V11H3z"/></svg>الرئيسية</div>
+      <div class="tab" data-goto="earnings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18v12H3z"/><circle cx="12" cy="13" r="2.5"/></svg>الأرباح</div>
+      <div class="tab" data-goto="ratings"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 7 .8-5 4.5 1.5 7L12 17l-6.5 3.3L7 13.3 2 8.8 9 8z"/></svg>التقييمات</div>
+      <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>حسابي</div>
+    </div>
+  </section>
+
+</div></div>
+<script>
+  function goto(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));
+    document.querySelectorAll('.scroll').forEach(sc=>sc.scrollTop=0);}
+  document.addEventListener('click',function(e){var t=e.target.closest('[data-goto]');if(t){e.preventDefault();goto(t.getAttribute('data-goto'));}});
+</script>
+</body>
+</html>

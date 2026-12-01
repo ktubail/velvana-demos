@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فيلفانا — الموقع الإلكتروني (نموذج تجريبي)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0F2C5E;--blue:#1E4FA3;--gold:#D9B566;--maroon:#852132;--silver:#D3D7DD;
+    --bg:#EEF2F8;--ink:#0F2C5E;--muted:#6B7688;--line:#E2E8F2;--hl:#F4A62A}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Cairo",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.8}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  a{color:inherit;text-decoration:none}
+  .btn{display:inline-block;border-radius:12px;padding:12px 26px;font-weight:800;font-size:15px;cursor:pointer}
+  .btn-blue{background:var(--blue);color:#fff}.btn-gold{background:var(--gold);color:var(--navy)}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.5);color:#fff}
+  .btn-ghostb{border:1.5px solid var(--blue);color:var(--blue)}
+
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:20}
+  header .wrap{display:flex;align-items:center;gap:20px;height:72px}
+  header .logo{height:34px}
+  header nav{display:flex;gap:26px;margin-right:auto;font-weight:700;font-size:15px;color:#33415c}
+  header nav a:hover{color:var(--blue)}
+  @media(max-width:860px){header nav{display:none}}
+
+  .hero{background:linear-gradient(160deg,var(--navy),#163a73);color:#fff;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:70px 24px}
+  .hero h1{font-size:50px;font-weight:800;line-height:1.3}
+  .hero h1 span{color:var(--hl)}
+  .hero p{color:var(--silver);font-size:19px;margin:18px 0 28px;max-width:440px}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero .ring{justify-self:center;width:320px;height:320px;border-radius:50%;border:1px solid rgba(211,215,221,.3);display:grid;place-items:center}
+  .hero .ring img{width:62%;filter:drop-shadow(0 16px 30px rgba(0,0,0,.35))}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr;text-align:center;padding:48px 24px}.hero h1{font-size:34px}.hero .ring{width:200px;height:200px;order:-1}.hero .cta{justify-content:center}}
+
+  .section{padding:64px 0}
+  .section h2{font-size:30px;font-weight:800;text-align:center;color:var(--navy)}
+  .section .sub{text-align:center;color:var(--muted);margin:10px 0 36px}
+  .pkgs{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  @media(max-width:860px){.pkgs{grid-template-columns:1fr 1fr}}
+  .pkg{border:1px solid var(--line);border-radius:18px;padding:22px 16px;text-align:center;transition:.15s}
+  .pkg:hover{border-color:var(--blue);box-shadow:0 14px 30px rgba(15,44,94,.08);transform:translateY(-3px)}
+  .pkg .ic{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;margin:0 auto 12px;font-size:26px;color:#fff}
+  .pkg b{display:block;color:var(--navy);font-size:17px}.pkg small{color:var(--muted)}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:860px){.steps{grid-template-columns:1fr}}
+  .stepc{text-align:center;padding:10px}
+  .stepc .n{width:54px;height:54px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;margin:0 auto 14px;font-size:20px;font-weight:800}
+  .stepc b{display:block;font-size:17px;color:var(--navy);margin-bottom:4px}
+  .stepc p{color:var(--muted);font-size:14px}
+
+  .why{background:var(--bg)}
+  .why .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:860px){.why .grid{grid-template-columns:1fr 1fr}}
+  .feat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+  .feat .i{font-size:26px;margin-bottom:10px}
+  .feat b{display:block;color:var(--navy);margin-bottom:4px}
+  .feat small{color:var(--muted);font-size:13px}
+
+  .ctaband{background:var(--navy);color:#fff}
+  .ctaband .wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:30px 24px}
+  @media(max-width:860px){.ctaband .wrap{grid-template-columns:1fr}}
+  .ctacard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:26px}
+  .ctacard h3{font-size:22px;margin-bottom:8px}
+  .ctacard p{color:var(--silver);font-size:14px;margin-bottom:16px}
+
+  footer{background:var(--navy);color:var(--silver);border-top:3px solid var(--gold)}
+  footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:34px 24px;font-size:13px}
+  footer .en{direction:ltr;font-family:"Montserrat",sans-serif;font-size:12px;margin-top:4px}
+  footer .logo{height:30px}
+
+  .banner{background:#101a2e;color:#cdd6e6;text-align:center;font-size:13px;padding:8px}
+  .stores{margin-top:14px;color:var(--silver);font-size:14px}
+</style>
+</head>
+<body>
+<div class="banner">نموذج تجريبي للموقع الإلكتروني — الهوية المعتمدة v2.0 · نفس مسار الطلب متاح أيضًا على بوابة العميل في الويب</div>
+
+<header><div class="wrap">
+  <img class="logo" src="brand/velvana-logo-light.svg" alt="velvana فيلفانا">
+  <nav><a href="#pkgs">الخدمات</a><a href="#how">كيف تعمل</a><a href="#why">لماذا فيلفانا</a><a href="#companies">للشركات</a></nav>
+  <a class="btn btn-ghostb" style="padding:9px 18px">بوابة مقدمي الخدمة</a>
+  <a class="btn btn-blue" style="padding:9px 18px">دخول العميل</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>كل خدماتك...<br><span>في مكان واحد</span></h1>
+    <p>منصة سعودية تربطك بمزوّدي خدمات معتمدين للمنزل والسيارة والمناسبات والخدمات النسائية والشركات — اختر، احجز، وتابع طلبك بثقة.</p>
+    <div class="cta">
+      <a class="btn btn-gold">اطلب خدمة الآن</a>
+      <a class="btn btn-ghost">انضم كمقدم خدمة</a>
+    </div>
+    <div class="stores">متاح على الموقع وتطبيقات App Store و Google Play</div>
+  </div>
+  <div class="ring"><img src="brand/velvana-symbol-dark.svg" alt=""></div>
+</div></section>
+
+<section class="section" id="pkgs"><div class="wrap">
+  <h2>باقات الخدمات</h2>
+  <p class="sub">خمس باقات و45 خدمة يقدّمها مزوّدون معتمدون</p>
+  <div class="pkgs">
+    <div class="pkg"><div class="ic" style="background:var(--blue)">🏠</div><b>المنزل</b><small>6 خدمات</small></div>
+    <div class="pkg"><div class="ic" style="background:var(--navy)">🚗</div><b>السيارة</b><small>10 خدمات</small></div>
+    <div class="pkg"><div class="ic" style="background:var(--gold);color:var(--navy)">🎉</div><b>المناسبات والفعاليات</b><small>17 خدمة</small></div>
+    <div class="pkg"><div class="ic" style="background:var(--maroon)">💄</div><b>الخدمات النسائية</b><small>4 خدمات</small></div>
+    <div class="pkg"><div class="ic" style="background:#33415c">🏢</div><b>الشركات</b><small>8 خدمات</small></div>
+  </div>
+</div></section>
+
+<section class="section" id="how" style="background:var(--bg)"><div class="wrap">
+  <h2>كيف تعمل فيلفانا؟</h2>
+  <p class="sub">ثلاث خطوات بسيطة</p>
+  <div class="steps">
+    <div class="stepc"><div class="n">1</div><b>اختر الخدمة</b><p>تصفّح الباقات واختر الخدمة المناسبة، وحدّد مكان التنفيذ: زيارة لموقعك أو في محل المزوّد.</p></div>
+    <div class="stepc"><div class="n">2</div><b>حدّد الموعد</b><p>أضف وصف المشكلة والصور والموعد المناسب، ثم أكّد طلبك.</p></div>
+    <div class="stepc"><div class="n">3</div><b>تابع طلبك</b><p>تابع حالة الطلب لحظة بلحظة، وادفع إلكترونيًا أو نقدًا، وقيّم الخدمة.</p></div>
+  </div>
+</div></section>
+
+<section class="section why" id="why"><div class="wrap">
+  <h2>لماذا فيلفانا</h2>
+  <p class="sub">خدمة موثوقة من البداية للنهاية</p>
+  <div class="grid">
+    <div class="feat"><div class="i">✅</div><b>مزوّدون معتمدون</b><small>يُراجع كل مزوّد ومستنداته قبل الاعتماد.</small></div>
+    <div class="feat"><div class="i">💳</div><b>دفع مرن</b><small>إلكتروني عبر مدى والبطاقات و Apple Pay، أو نقدًا.</small></div>
+    <div class="feat"><div class="i">🔔</div><b>تتبع وإشعارات</b><small>تابع طلبك وحالة الدفع والفاتورة لحظيًا.</small></div>
+    <div class="feat"><div class="i">🛡️</div><b>موافقة على السعر</b><small>في خدمات المعاينة، لا يبدأ العمل إلا بعد موافقتك على السعر.</small></div>
+  </div>
+</div></section>
+
+<section class="ctaband" id="companies"><div class="wrap">
+  <div class="ctacard">
+    <h3>هل أنت مزوّد خدمة؟</h3>
+    <p>انضم إلى فيلفانا، استقبل الطلبات في منطقتك، وأدِر أعمالك وأرباحك من التطبيق.</p>
+    <a class="btn btn-gold">سجّل كمقدم خدمة</a>
+  </div>
+  <div class="ctacard">
+    <h3>خدمات الشركات</h3>
+    <p>عقود صيانة وخدمات تشغيل ولوجستية وإدارية للمنشآت. اترك بياناتك وسيتواصل معك فريقنا.</p>
+    <a class="btn btn-blue" style="background:var(--blue)">تواصل معنا</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><img class="logo" src="brand/velvana-logo-dark.svg" alt="velvana"></div>
+  <div>
+    <div>مجموعة فيلفانا أوتو كير لخدمات الأعمال · الرقم الموحد 7055204700 · المملكة العربية السعودية</div>
+    <div class="en">Velvana Auto care Group Business Services · © 2026</div>
+  </div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فيلفانا — نماذج الشاشات التجريبية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0F2C5E;--blue:#1E4FA3;--gold:#D9B566;--silver:#D3D7DD}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Cairo",sans-serif;background:linear-gradient(160deg,var(--navy),#163a73);color:#fff;min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px}
+  .ring{width:130px;height:130px;border-radius:50%;border:1px solid rgba(211,215,221,.3);display:grid;place-items:center;margin-bottom:18px}
+  .ring img{width:64%}
+  h1{font-size:30px;font-weight:800;text-align:center}
+  h1 span{color:var(--gold)}
+  p.sub{color:var(--silver);margin:8px 0 34px;text-align:center}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:900px;width:100%}
+  @media(max-width:760px){.cards{grid-template-columns:1fr}}
+  .card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:28px 22px;text-decoration:none;color:#fff;transition:.15s;text-align:center}
+  .card:hover{background:rgba(255,255,255,.12);transform:translateY(-4px)}
+  .card .e{font-size:40px;margin-bottom:12px}
+  .card b{font-size:19px;display:block}
+  .card small{color:var(--silver);font-size:13px}
+  .foot{color:var(--silver);font-size:12px;margin-top:34px;text-align:center}
+</style>
+</head>
+<body>
+  <div class="ring"><img src="brand/velvana-symbol-dark.svg" alt=""></div>
+  <h1>فيلفانا — نماذج الشاشات <span>(الهوية v2.0)</span></h1>
+  <p class="sub">نماذج تفاعلية للمراجعة والاعتماد · اضغط على البطاقة لفتح النموذج</p>
+  <div class="cards">
+    <a class="card" href="customer-app.html"><div class="e">📱</div><b>تطبيق العميل</b><small>تصفّح، طلب، تتبع، دفع، تقييم</small></a>
+    <a class="card" href="provider-app.html"><div class="e">🧰</div><b>تطبيق مقدم الخدمة</b><small>تسجيل، طلبات، أرباح، تقييمات</small></a>
+    <a class="card" href="website.html"><div class="e">💻</div><b>الموقع الإلكتروني</b><small>الصفحة الرئيسية والخدمات</small></a>
+  </div>
+  <p class="foot">مجموعة فيلفانا أوتو كير لخدمات الأعمال · نماذج داخلية للمراجعة</p>
+</body>
+</html>
