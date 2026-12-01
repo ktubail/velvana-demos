@@ -104,6 +104,8 @@
   footer .bottom .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 24px;font-size:12px}
   footer .en{direction:ltr;font-family:"Montserrat",sans-serif}
   .banner{background:#101a2e;color:#cdd6e6;text-align:center;font-size:13px;padding:8px}
+img.pic{width:58%;height:58%;object-fit:contain}
+.feat img.fic{width:30px;height:30px}
 </style>
 </head>
 <body>
@@ -142,11 +144,11 @@
   <h2>باقات الخدمات</h2>
   <p class="sub">خمس باقات و45 خدمة يقدّمها مزوّدون معتمدون — اضغط الباقة لعرض خدماتها</p>
   <div class="pkgs">
-    <a class="pkg" href="#services"><div class="ic" style="background:var(--blue)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><b>المنزل</b><small>6 خدمات</small></a>
-    <a class="pkg" href="#services"><div class="ic" style="background:var(--navy)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 13l2-5a3 3 0 013-2h8a3 3 0 013 2l2 5v5h-2M3 18v-5m0 5h2m14 0v-2"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></div><b>السيارة</b><small>10 خدمات</small></a>
-    <a class="pkg" href="#services"><div class="ic" style="background:var(--gold)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="M5 20l3-11 8-3 3 11"/><path d="M8 9l8-3M6 15l11-3"/></svg></div><b>المناسبات والفعاليات</b><small>17 خدمة</small></a>
-    <a class="pkg" href="#services"><div class="ic" style="background:var(--maroon)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 21c0-4 3-6 6-6s6 2 6 6"/></svg></div><b>الخدمات النسائية</b><small>4 خدمات</small></a>
-    <a class="pkg" href="#companies"><div class="ic" style="background:#33415c"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h3M8 11h3M8 15h3M14 7h2M14 11h2M14 15h2"/></svg></div><b>الشركات</b><small>8 خدمات — عقود</small></a>
+    <a class="pkg" href="#services"><div class="ic" style="background:var(--blue)"><img class="pic" src="icons/dark/package-home.png" alt=""></div><b>المنزل</b><small>6 خدمات</small></a>
+    <a class="pkg" href="#services"><div class="ic" style="background:var(--navy)"><img class="pic" src="icons/dark/package-car.png" alt=""></div><b>السيارة</b><small>10 خدمات</small></a>
+    <a class="pkg" href="#services"><div class="ic" style="background:var(--gold)"><img class="pic" src="icons/on-gold/package-events.png" alt=""></div><b>المناسبات والفعاليات</b><small>17 خدمة</small></a>
+    <a class="pkg" href="#services"><div class="ic" style="background:var(--maroon)"><img class="pic" src="icons/dark/package-women.png" alt=""></div><b>الخدمات النسائية</b><small>4 خدمات</small></a>
+    <a class="pkg" href="#companies"><div class="ic" style="background:#33415c"><img class="pic" src="icons/dark/package-company.png" alt=""></div><b>الشركات</b><small>8 خدمات — عقود</small></a>
   </div>
 </div></section>
 
@@ -174,10 +176,10 @@
   <h2>لماذا فيلفانا</h2>
   <p class="sub">خدمة موثوقة من البداية للنهاية</p>
   <div class="grid">
-    <div class="feat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><b>مزوّدون معتمدون</b><small>يُراجع كل مزوّد ومستنداته قبل الاعتماد.</small></div>
-    <div class="feat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><b>دفع مرن</b><small>إلكتروني عبر مدى والبطاقات و Apple Pay، أو نقدًا.</small></div>
-    <div class="feat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9a6 6 0 0112 0c0 7 3 7 3 9H3c0-2 3-2 3-9"/></svg><b>تتبع وإشعارات</b><small>تابع طلبك وحالة الدفع والفاتورة لحظيًا.</small></div>
-    <div class="feat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg><b>موافقة على السعر</b><small>في خدمات المعاينة، لا يبدأ العمل إلا بعد موافقتك على السعر.</small></div>
+    <div class="feat"><img class="ic fic" src="icons/light/trust-verified.png" alt=""><b>مزوّدون معتمدون</b><small>يُراجع كل مزوّد ومستنداته قبل الاعتماد.</small></div>
+    <div class="feat"><img class="ic fic" src="icons/light/payment-card.png" alt=""><b>دفع مرن</b><small>إلكتروني عبر مدى والبطاقات و Apple Pay، أو نقدًا.</small></div>
+    <div class="feat"><img class="ic fic" src="icons/light/ui-bell.png" alt=""><b>تتبع وإشعارات</b><small>تابع طلبك وحالة الدفع والفاتورة لحظيًا.</small></div>
+    <div class="feat"><img class="ic fic" src="icons/light/trust-price.png" alt=""><b>موافقة على السعر</b><small>في خدمات المعاينة، لا يبدأ العمل إلا بعد موافقتك على السعر.</small></div>
   </div>
 </div></section>
 

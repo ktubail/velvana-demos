@@ -73,6 +73,9 @@
   .picker a{display:block;color:#aebbd2;text-decoration:none;padding:5px 7px;border-radius:8px;cursor:pointer}
   .picker a:hover{background:#1b2a46;color:#fff}
   @media(max-width:1100px){.picker{position:static;width:390px;max-width:94vw;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:4px}.picker b{width:100%}.picker a{padding:4px 8px}}
+img.ei{width:24px;height:24px;object-fit:contain;vertical-align:-6px}
+.ic img.ei{width:56%;height:56%;vertical-align:middle}
+.th img.ei{width:54%;height:54%;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -136,7 +139,7 @@
       </div>
       <div class="field"><label>الأحياء المغطّاة</label><div><span class="pill">الروضة</span><span class="pill">السلامة</span><span class="pill">+ إضافة</span></div></div>
       <div class="field"><label>المستندات</label>
-        <div class="card" style="padding:10px"><div class="ir">📄 السجل / الهوية<span class="chip ok">مرفوع</span></div><div class="ir" style="border:0">🏦 الآيبان<span class="chip new">مطلوب</span></div></div>
+        <div class="card" style="padding:10px"><div class="ir"><img class="ei" src="icons/light/doc-file.png" alt=""> السجل / الهوية<span class="chip ok">مرفوع</span></div><div class="ir" style="border:0"><img class="ei" src="icons/light/account-bank.png" alt=""> الآيبان<span class="chip new">مطلوب</span></div></div>
       </div>
     </div>
     <div style="position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px"><a class="btn btn-primary" data-goto="pending">إرسال للمراجعة</a></div>
@@ -146,7 +149,7 @@
   <section class="screen" id="pending">
     <div class="status"><span>9:41</span><span>●●● ⌁ ▮</span></div>
     <div class="scroll pad center" style="display:flex;flex-direction:column;justify-content:center;align-items:center">
-      <div style="width:84px;height:84px;border-radius:50%;background:#FEF0DC;display:grid;place-items:center;font-size:38px;margin-bottom:16px">⏳</div>
+      <div style="width:84px;height:84px;border-radius:50%;background:#FEF0DC;display:grid;place-items:center;font-size:38px;margin-bottom:16px"><img class="ei" src="icons/light/state-waiting.png" alt=""></div>
       <h3>طلبك قيد المراجعة</h3>
       <p class="muted" style="font-size:14px;max-width:270px">يراجع فريق فيلفانا بياناتك ومستنداتك، وسيصلك إشعار عند الاعتماد لتبدأ باستقبال الطلبات.</p>
       <a class="btn btn-ghost" style="width:220px;margin-top:22px" data-goto="dashboard">عرض كمعتمد (تجريبي)</a>
@@ -165,7 +168,7 @@
         <div class="stat grow"><b>4.9</b><small>التقييم</small></div>
       </div>
       <div class="card" style="background:#E4EEFB;border-color:#BFD3F3;margin-bottom:12px" data-goto="offer">
-        <div class="row" style="justify-content:space-between;align-items:center"><b style="color:var(--navy)">🔔 طلب جديد بانتظار ردك</b><span class="chip new">00:42</span></div>
+        <div class="row" style="justify-content:space-between;align-items:center"><b style="color:var(--navy)"><img class="ei" src="icons/light/ui-bell.png" alt=""> طلب جديد بانتظار ردك</b><span class="chip new">00:42</span></div>
         <small class="muted">السمكرة والدهان — حي الروضة</small>
       </div>
       <h3 style="margin-top:6px;margin-bottom:0">مهام اليوم</h3>
@@ -195,7 +198,7 @@
       <div class="card" style="margin-top:12px">
         <b style="font-size:13px;color:var(--navy)">وصف العميل</b>
         <p class="muted" style="font-size:13px;margin-top:6px">خدش على الباب الأمامي بحجم كفّ اليد تقريبًا.</p>
-        <div class="row" style="margin-top:8px"><div style="width:60px;height:60px;border-radius:10px;background:var(--bg);display:grid;place-items:center">🖼️</div><div style="width:60px;height:60px;border-radius:10px;background:var(--bg);display:grid;place-items:center">🖼️</div></div>
+        <div class="row" style="margin-top:8px"><div style="width:60px;height:60px;border-radius:10px;background:var(--bg);display:grid;place-items:center"><img class="ei" src="icons/light/ui-image.png" alt=""></div><div style="width:60px;height:60px;border-radius:10px;background:var(--bg);display:grid;place-items:center"><img class="ei" src="icons/light/ui-image.png" alt=""></div></div>
       </div>
       <p class="muted center" style="font-size:12px;margin-top:12px">يظهر رقم العميل وعنوانه الكامل بعد القبول فقط.</p>
     </div>
@@ -213,7 +216,7 @@
       <span class="chip go" style="margin-bottom:12px">في الطريق</span>
       <div class="card" style="margin-bottom:12px">
         <div class="ir"><span class="muted">العميل</span><b>خالد العتيبي</b></div>
-        <div class="ir"><span class="muted">الجوال</span><b style="direction:ltr">+966 55 123 4567 📞</b></div>
+        <div class="ir"><span class="muted">الجوال</span><b style="direction:ltr">+966 55 123 4567 <img class="ei" src="icons/light/ui-phone.png" alt=""></b></div>
         <div class="ir" style="border:0"><span class="muted">العنوان</span><b>الروضة، شارع الأمير</b></div>
       </div>
       <div class="card" style="margin-bottom:12px"><b style="font-size:13px;color:var(--navy)">الخدمة</b><p class="muted" style="font-size:13px;margin-top:6px">السمكرة والدهان — خدش / بقعة دهان (خدمة بعرض سعر).</p></div>
@@ -255,7 +258,7 @@
     <div class="scroll pad">
       <div class="field"><label>قيمة الخدمة (ر.س)</label><div class="input" style="font-size:20px;font-weight:800;color:var(--navy)">320</div><small class="muted">السعر الذي وافق عليه العميل</small></div>
       <div class="field"><label>صور بعد التنفيذ</label>
-        <div class="row"><div style="width:72px;height:72px;border-radius:12px;background:var(--bg);display:grid;place-items:center">🖼️</div><div style="width:72px;height:72px;border-radius:12px;border:1px dashed var(--blue);color:var(--blue);display:grid;place-items:center;font-size:26px">+</div></div>
+        <div class="row"><div style="width:72px;height:72px;border-radius:12px;background:var(--bg);display:grid;place-items:center"><img class="ei" src="icons/light/ui-image.png" alt=""></div><div style="width:72px;height:72px;border-radius:12px;border:1px dashed var(--blue);color:var(--blue);display:grid;place-items:center;font-size:26px">+</div></div>
       </div>
       <div class="field"><label>ملخص العمل المنجز</label><div class="input muted" style="min-height:60px">تمت معالجة الخدش وإعادة الدهان بنجاح...</div></div>
       <div class="field"><label>طريقة التحصيل</label><div class="seg"><div class="on">نقدًا</div><div>سبق الدفع إلكترونيًا</div></div></div>
@@ -317,11 +320,11 @@
     <div class="scroll pad">
       <div class="card center" style="margin-bottom:12px"><div style="width:64px;height:64px;border-radius:18px;background:var(--navy);color:#fff;display:grid;place-items:center;margin:0 auto 10px;font-weight:800">أ م</div><b style="color:var(--navy)">مؤسسة أحمد لخدمات السيارات</b><br><span class="chip ok" style="margin-top:6px">معتمد</span></div>
       <div class="card" style="padding:4px 14px">
-        <div class="ir">🧰 خدماتي ومناطق التغطية</div>
-        <div class="ir">📄 مستنداتي</div>
-        <div class="ir">🏦 الحساب البنكي</div>
-        <div class="ir">📑 اتفاقية مقدم الخدمة</div>
-        <div class="ir" style="border:0;color:var(--maroon)">🗑️ حذف الحساب</div>
+        <div class="ir"><img class="ei" src="icons/light/account-services.png" alt=""> خدماتي ومناطق التغطية</div>
+        <div class="ir"><img class="ei" src="icons/light/doc-file.png" alt=""> مستنداتي</div>
+        <div class="ir"><img class="ei" src="icons/light/account-bank.png" alt=""> الحساب البنكي</div>
+        <div class="ir"><img class="ei" src="icons/light/doc-agreement.png" alt=""> اتفاقية مقدم الخدمة</div>
+        <div class="ir" style="border:0;color:var(--maroon)"><img class="ei" src="icons/light/action-delete.png" alt=""> حذف الحساب</div>
       </div>
     </div>
     <div class="tabbar">
