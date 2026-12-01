@@ -57,6 +57,14 @@
   .otp input:first-child{border-color:var(--blue)}
   .toggle{width:52px;height:30px;border-radius:999px;background:var(--ok);position:relative;cursor:pointer}
   .toggle::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff}
+  .tl{position:relative;padding-right:22px}
+  .tl .n{position:relative}
+  .tl .n::before{content:"";position:absolute;right:-18px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--silver)}
+  .tl .n.done::before{background:var(--ok)}
+  .tl .n.cur::before{background:var(--blue);box-shadow:0 0 0 4px #DCE8FB}
+  .tl .n::after{content:"";position:absolute;right:-13px;top:14px;bottom:0;width:2px;background:var(--line)}
+  .tl .n:last-child::after{display:none}
+  .tl b{font-size:13px}
   .list-dot{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#33415c;margin-bottom:7px}
   .list-dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:7px;flex:none}
   .pill{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;margin:0 0 6px 6px}
@@ -160,11 +168,9 @@
         <div class="row" style="justify-content:space-between;align-items:center"><b style="color:var(--navy)">🔔 طلب جديد بانتظار ردك</b><span class="chip new">00:42</span></div>
         <small class="muted">السمكرة والدهان — حي الروضة</small>
       </div>
-      <h3 style="margin-top:6px">مهام اليوم</h3>
-    </div>
-    <div style="position:absolute;bottom:72px;left:0;right:0;padding:0 0 10px">
-      <div class="job" data-goto="job"><div class="row" style="justify-content:space-between"><b style="color:var(--navy)">الميكانيكا</b><span class="chip go">مقبولة</span></div><small class="muted">ENY-...141 · 11:00 ص · الروضة</small></div>
-      <div class="job" data-goto="complete"><div class="row" style="justify-content:space-between"><b style="color:var(--navy)">غسيل السيارة</b><span class="chip go">قيد التنفيذ</span></div><small class="muted">ENY-...120 · الآن</small></div>
+      <h3 style="margin-top:6px;margin-bottom:0">مهام اليوم</h3>
+      <div class="job" style="margin:12px 0 0" data-goto="job"><div class="row" style="justify-content:space-between"><b style="color:var(--navy)">السمكرة والدهان</b><span class="chip go">في الطريق</span></div><small class="muted">VLV-2611-000142 · 10:14 ص · الروضة</small></div>
+      <div class="job" style="margin:10px 0 0" data-goto="complete"><div class="row" style="justify-content:space-between"><b style="color:var(--navy)">غسيل السيارة</b><span class="chip go">قيد التنفيذ</span></div><small class="muted">VLV-2610-000120 · الآن</small></div>
     </div>
     <div class="tabbar">
       <div class="tab on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v10h-5v-6h-2v6H6V11H3z"/></svg>الرئيسية</div>
@@ -202,19 +208,30 @@
   <!-- JOB -->
   <section class="screen" id="job">
     <div class="status"><span>9:41</span><span>●●● ⌁ ▮</span></div>
-    <div class="appbar"><button class="iconbtn" data-goto="dashboard">→</button><h2>المهمة ENY-...142</h2></div>
+    <div class="appbar"><button class="iconbtn" data-goto="dashboard">→</button><h2>المهمة VLV-...142</h2></div>
     <div class="scroll pad">
-      <span class="chip go" style="margin-bottom:12px">مقبولة</span>
+      <span class="chip go" style="margin-bottom:12px">في الطريق</span>
       <div class="card" style="margin-bottom:12px">
         <div class="ir"><span class="muted">العميل</span><b>خالد العتيبي</b></div>
         <div class="ir"><span class="muted">الجوال</span><b style="direction:ltr">+966 55 123 4567 📞</b></div>
         <div class="ir" style="border:0"><span class="muted">العنوان</span><b>الروضة، شارع الأمير</b></div>
       </div>
-      <div class="card"><b style="font-size:13px;color:var(--navy)">الخدمة</b><p class="muted" style="font-size:13px;margin-top:6px">السمكرة والدهان — خدش / بقعة دهان (خدمة بعرض سعر).</p></div>
+      <div class="card" style="margin-bottom:12px"><b style="font-size:13px;color:var(--navy)">الخدمة</b><p class="muted" style="font-size:13px;margin-top:6px">السمكرة والدهان — خدش / بقعة دهان (خدمة بعرض سعر).</p></div>
+      <div class="card">
+        <b style="font-size:13px;color:var(--navy)">مراحل التنفيذ</b>
+        <div class="tl" style="margin-top:10px">
+          <div class="n done" style="padding-bottom:12px"><b>قبلت الطلب</b></div>
+          <div class="n cur" style="padding-bottom:12px"><b>في الطريق إلى العميل</b></div>
+          <div class="n" style="padding-bottom:12px"><b>وصلت وعايَنت</b></div>
+          <div class="n" style="padding-bottom:12px"><b>أرسلت السعر</b></div>
+          <div class="n" style="padding-bottom:12px"><b>بدأت التنفيذ</b></div>
+          <div class="n"><b>أنهيت وأصدرت الفاتورة</b></div>
+        </div>
+      </div>
     </div>
     <div style="position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px">
-      <a class="btn btn-dark" style="margin-bottom:10px" data-goto="job">أنا في الطريق</a>
-      <a class="btn btn-gold" data-goto="quote">إرسال السعر للعميل</a>
+      <a class="btn btn-ok" data-goto="quote">وصلت إلى الموقع</a>
+      <p class="muted center" style="font-size:11px;margin-top:8px">زرّ واحد لكل مرحلة، يتغيّر حسب حالة الطلب: في الطريق ← وصلت ← إرسال السعر ← بدء التنفيذ ← إنهاء.</p>
     </div>
   </section>
 

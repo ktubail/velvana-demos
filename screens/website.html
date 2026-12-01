@@ -9,72 +9,101 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root{--navy:#0F2C5E;--blue:#1E4FA3;--gold:#D9B566;--maroon:#852132;--silver:#D3D7DD;
-    --bg:#EEF2F8;--ink:#0F2C5E;--muted:#6B7688;--line:#E2E8F2;--hl:#F4A62A}
+    --bg:#EEF2F8;--ink:#0F2C5E;--muted:#6B7688;--line:#E2E8F2}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:"Cairo",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.8}
   .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
   a{color:inherit;text-decoration:none}
-  .btn{display:inline-block;border-radius:12px;padding:12px 26px;font-weight:800;font-size:15px;cursor:pointer}
+  .btn{display:inline-block;border-radius:12px;padding:12px 26px;font-weight:800;font-size:15px;cursor:pointer;border:0;font-family:inherit}
   .btn-blue{background:var(--blue);color:#fff}.btn-gold{background:var(--gold);color:var(--navy)}
-  .btn-ghost{border:1.5px solid rgba(255,255,255,.5);color:#fff}
-  .btn-ghostb{border:1.5px solid var(--blue);color:var(--blue)}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.5);color:#fff;background:transparent}
+  .btn-ghostb{border:1.5px solid var(--blue);color:var(--blue);background:transparent}
+  svg.ic{width:30px;height:30px}
 
-  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:20}
-  header .wrap{display:flex;align-items:center;gap:20px;height:72px}
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:30}
+  header .wrap{display:flex;align-items:center;gap:18px;height:72px}
   header .logo{height:34px}
-  header nav{display:flex;gap:26px;margin-right:auto;font-weight:700;font-size:15px;color:#33415c}
+  header nav{display:flex;gap:24px;margin-right:auto;font-weight:700;font-size:15px;color:#33415c}
   header nav a:hover{color:var(--blue)}
-  @media(max-width:860px){header nav{display:none}}
+  .hdr-actions{display:flex;gap:10px}
+  .burger{display:none;margin-right:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;width:42px;height:42px;cursor:pointer;font-size:20px}
+  .mnav{display:none;flex-direction:column;background:#fff;border-bottom:1px solid var(--line);padding:10px 24px 16px}
+  .mnav.open{display:flex}
+  .mnav a{padding:11px 0;border-bottom:1px solid var(--line);font-weight:700}
+  .mnav .btn{margin-top:10px;text-align:center}
+  @media(max-width:860px){header nav,.hdr-actions{display:none}.burger{display:block}}
 
   .hero{background:linear-gradient(160deg,var(--navy),#163a73);color:#fff;overflow:hidden}
   .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:70px 24px}
   .hero h1{font-size:50px;font-weight:800;line-height:1.3}
-  .hero h1 span{color:var(--hl)}
+  .hero h1 span{color:var(--gold)}
   .hero p{color:var(--silver);font-size:19px;margin:18px 0 28px;max-width:440px}
   .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
   .hero .ring{justify-self:center;width:320px;height:320px;border-radius:50%;border:1px solid rgba(211,215,221,.3);display:grid;place-items:center}
   .hero .ring img{width:62%;filter:drop-shadow(0 16px 30px rgba(0,0,0,.35))}
-  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr;text-align:center;padding:48px 24px}.hero h1{font-size:34px}.hero .ring{width:200px;height:200px;order:-1}.hero .cta{justify-content:center}}
+  .stores{margin-top:14px;color:var(--silver);font-size:14px}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr;text-align:center;padding:44px 24px}.hero h1{font-size:32px}.hero .ring{width:190px;height:190px;order:-1}.hero .cta{justify-content:center}}
 
-  .section{padding:64px 0}
+  .section{padding:62px 0}
   .section h2{font-size:30px;font-weight:800;text-align:center;color:var(--navy)}
   .section .sub{text-align:center;color:var(--muted);margin:10px 0 36px}
   .pkgs{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
   @media(max-width:860px){.pkgs{grid-template-columns:1fr 1fr}}
-  .pkg{border:1px solid var(--line);border-radius:18px;padding:22px 16px;text-align:center;transition:.15s}
+  .pkg{border:1px solid var(--line);border-radius:18px;padding:22px 16px;text-align:center;transition:.15s;cursor:pointer;display:block;color:inherit}
   .pkg:hover{border-color:var(--blue);box-shadow:0 14px 30px rgba(15,44,94,.08);transform:translateY(-3px)}
-  .pkg .ic{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;margin:0 auto 12px;font-size:26px;color:#fff}
+  .pkg .ic{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;margin:0 auto 12px;color:#fff}
   .pkg b{display:block;color:var(--navy);font-size:17px}.pkg small{color:var(--muted)}
 
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   @media(max-width:860px){.steps{grid-template-columns:1fr}}
   .stepc{text-align:center;padding:10px}
   .stepc .n{width:54px;height:54px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;margin:0 auto 14px;font-size:20px;font-weight:800}
-  .stepc b{display:block;font-size:17px;color:var(--navy);margin-bottom:4px}
-  .stepc p{color:var(--muted);font-size:14px}
+  .stepc b{display:block;font-size:17px;color:var(--navy);margin-bottom:4px}.stepc p{color:var(--muted);font-size:14px}
+
+  /* services with image placeholders */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:860px){.svc-grid{grid-template-columns:1fr}}
+  .svc{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .svc .img{height:140px;background:linear-gradient(135deg,#dbe4f3,#c7d4ea);display:grid;place-items:center;color:#8aa0c4;font-size:13px;position:relative}
+  .svc .img svg{width:46px;height:46px;opacity:.6}
+  .svc .b{padding:16px}
+  .svc .b b{color:var(--navy);display:block}
+  .svc .b .pr{color:var(--blue);font-weight:800;margin-top:6px}
 
   .why{background:var(--bg)}
   .why .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
   @media(max-width:860px){.why .grid{grid-template-columns:1fr 1fr}}
   .feat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
-  .feat .i{font-size:26px;margin-bottom:10px}
-  .feat b{display:block;color:var(--navy);margin-bottom:4px}
-  .feat small{color:var(--muted);font-size:13px}
+  .feat .i{color:var(--blue);margin-bottom:10px}
+  .feat b{display:block;color:var(--navy);margin-bottom:4px}.feat small{color:var(--muted);font-size:13px}
+
+  /* companies form */
+  .form{max-width:640px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+  .form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.form .row{grid-template-columns:1fr}}
+  .form label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:0 0 6px}
+  .form input,.form select,.form textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:14px;margin-bottom:14px;background:#fff}
 
   .ctaband{background:var(--navy);color:#fff}
   .ctaband .wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:30px 24px}
   @media(max-width:860px){.ctaband .wrap{grid-template-columns:1fr}}
   .ctacard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:26px}
-  .ctacard h3{font-size:22px;margin-bottom:8px}
-  .ctacard p{color:var(--silver);font-size:14px;margin-bottom:16px}
+  .ctacard h3{font-size:22px;margin-bottom:8px}.ctacard p{color:var(--silver);font-size:14px;margin-bottom:16px}
 
   footer{background:var(--navy);color:var(--silver);border-top:3px solid var(--gold)}
-  footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:34px 24px;font-size:13px}
-  footer .en{direction:ltr;font-family:"Montserrat",sans-serif;font-size:12px;margin-top:4px}
-  footer .logo{height:30px}
-
+  footer .top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;padding:40px 24px 26px}
+  @media(max-width:860px){footer .top{grid-template-columns:1fr}}
+  footer .logo{height:32px;margin-bottom:12px}
+  footer h4{color:#fff;font-size:14px;margin-bottom:12px}
+  footer a,footer div.li{display:block;color:var(--silver);font-size:13px;padding:4px 0}
+  footer a:hover{color:#fff}
+  .ltr{direction:ltr;unicode-bidi:plaintext;display:inline-block}
+  .social{display:flex;gap:10px;margin-top:8px}
+  .social span{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff}
+  footer .bottom{border-top:1px solid rgba(255,255,255,.12)}
+  footer .bottom .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 24px;font-size:12px}
+  footer .en{direction:ltr;font-family:"Montserrat",sans-serif}
   .banner{background:#101a2e;color:#cdd6e6;text-align:center;font-size:13px;padding:8px}
-  .stores{margin-top:14px;color:var(--silver);font-size:14px}
 </style>
 </head>
 <body>
@@ -82,18 +111,27 @@
 
 <header><div class="wrap">
   <img class="logo" src="brand/velvana-logo-light.svg" alt="velvana فيلفانا">
-  <nav><a href="#pkgs">الخدمات</a><a href="#how">كيف تعمل</a><a href="#why">لماذا فيلفانا</a><a href="#companies">للشركات</a></nav>
-  <a class="btn btn-ghostb" style="padding:9px 18px">بوابة مقدمي الخدمة</a>
-  <a class="btn btn-blue" style="padding:9px 18px">دخول العميل</a>
+  <nav><a href="#pkgs">الخدمات</a><a href="#how">كيف تعمل</a><a href="#why">لماذا فيلفانا</a><a href="#companies">للشركات</a><a href="#support">الدعم</a></nav>
+  <div class="hdr-actions">
+    <a class="btn btn-ghostb" style="padding:9px 18px" href="#">بوابة مقدمي الخدمة</a>
+    <a class="btn btn-blue" style="padding:9px 18px" href="#">دخول العميل</a>
+  </div>
+  <button class="burger" onclick="document.getElementById('mnav').classList.toggle('open')">☰</button>
 </div></header>
+<div class="mnav" id="mnav">
+  <a href="#pkgs">الخدمات</a><a href="#how">كيف تعمل</a><a href="#why">لماذا فيلفانا</a>
+  <a href="#companies">للشركات</a><a href="#support">الدعم</a>
+  <a class="btn btn-ghostb" href="#">بوابة مقدمي الخدمة</a>
+  <a class="btn btn-blue" href="#">دخول العميل</a>
+</div>
 
 <section class="hero"><div class="wrap">
   <div>
     <h1>كل خدماتك...<br><span>في مكان واحد</span></h1>
     <p>منصة سعودية تربطك بمزوّدي خدمات معتمدين للمنزل والسيارة والمناسبات والخدمات النسائية والشركات — اختر، احجز، وتابع طلبك بثقة.</p>
     <div class="cta">
-      <a class="btn btn-gold">اطلب خدمة الآن</a>
-      <a class="btn btn-ghost">انضم كمقدم خدمة</a>
+      <a class="btn btn-gold" href="#pkgs">اطلب خدمة الآن</a>
+      <a class="btn btn-ghost" href="#join">انضم كمقدم خدمة</a>
     </div>
     <div class="stores">متاح على الموقع وتطبيقات App Store و Google Play</div>
   </div>
@@ -102,23 +140,33 @@
 
 <section class="section" id="pkgs"><div class="wrap">
   <h2>باقات الخدمات</h2>
-  <p class="sub">خمس باقات و45 خدمة يقدّمها مزوّدون معتمدون</p>
+  <p class="sub">خمس باقات و45 خدمة يقدّمها مزوّدون معتمدون — اضغط الباقة لعرض خدماتها</p>
   <div class="pkgs">
-    <div class="pkg"><div class="ic" style="background:var(--blue)">🏠</div><b>المنزل</b><small>6 خدمات</small></div>
-    <div class="pkg"><div class="ic" style="background:var(--navy)">🚗</div><b>السيارة</b><small>10 خدمات</small></div>
-    <div class="pkg"><div class="ic" style="background:var(--gold);color:var(--navy)">🎉</div><b>المناسبات والفعاليات</b><small>17 خدمة</small></div>
-    <div class="pkg"><div class="ic" style="background:var(--maroon)">💄</div><b>الخدمات النسائية</b><small>4 خدمات</small></div>
-    <div class="pkg"><div class="ic" style="background:#33415c">🏢</div><b>الشركات</b><small>8 خدمات</small></div>
+    <a class="pkg" href="#services"><div class="ic" style="background:var(--blue)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><b>المنزل</b><small>6 خدمات</small></a>
+    <a class="pkg" href="#services"><div class="ic" style="background:var(--navy)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 13l2-5a3 3 0 013-2h8a3 3 0 013 2l2 5v5h-2M3 18v-5m0 5h2m14 0v-2"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></div><b>السيارة</b><small>10 خدمات</small></a>
+    <a class="pkg" href="#services"><div class="ic" style="background:var(--gold)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="M5 20l3-11 8-3 3 11"/><path d="M8 9l8-3M6 15l11-3"/></svg></div><b>المناسبات والفعاليات</b><small>17 خدمة</small></a>
+    <a class="pkg" href="#services"><div class="ic" style="background:var(--maroon)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 21c0-4 3-6 6-6s6 2 6 6"/></svg></div><b>الخدمات النسائية</b><small>4 خدمات</small></a>
+    <a class="pkg" href="#companies"><div class="ic" style="background:#33415c"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h3M8 11h3M8 15h3M14 7h2M14 11h2M14 15h2"/></svg></div><b>الشركات</b><small>8 خدمات — عقود</small></a>
   </div>
 </div></section>
 
-<section class="section" id="how" style="background:var(--bg)"><div class="wrap">
+<section class="section" id="services" style="background:var(--bg)"><div class="wrap">
+  <h2>أمثلة على الخدمات</h2>
+  <p class="sub">صور الخدمات وأسعارها الاسترشادية (تُضاف الصور النهائية من العميل)</p>
+  <div class="svc-grid">
+    <div class="svc"><div class="img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13l2-5a3 3 0 013-2h8a3 3 0 013 2l2 5v5"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><div class="b"><b>غسيل السيارة</b><small class="sub" style="color:var(--muted)">داخلي وخارجي</small><div class="pr">يبدأ من 80 ر.س</div></div></div>
+    <div class="svc"><div class="img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div><div class="b"><b>صيانة الكهرباء</b><small style="color:var(--muted)">فحص وإصلاح منزلي</small><div class="pr">عرض سعر بعد المعاينة</div></div></div>
+    <div class="svc"><div class="img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 20l3-11 8-3 3 11"/></svg></div><div class="b"><b>تنسيق المناسبات</b><small style="color:var(--muted)">قاعات وتجهيز</small><div class="pr">حسب الطلب</div></div></div>
+  </div>
+</div></section>
+
+<section class="section" id="how"><div class="wrap">
   <h2>كيف تعمل فيلفانا؟</h2>
   <p class="sub">ثلاث خطوات بسيطة</p>
   <div class="steps">
-    <div class="stepc"><div class="n">1</div><b>اختر الخدمة</b><p>تصفّح الباقات واختر الخدمة المناسبة، وحدّد مكان التنفيذ: زيارة لموقعك أو في محل المزوّد.</p></div>
+    <div class="stepc"><div class="n">1</div><b>اختر الخدمة</b><p>تصفّح الباقات واختر الخدمة، وحدّد مكان التنفيذ: زيارة لموقعك أو في محل المزوّد.</p></div>
     <div class="stepc"><div class="n">2</div><b>حدّد الموعد</b><p>أضف وصف المشكلة والصور والموعد المناسب، ثم أكّد طلبك.</p></div>
-    <div class="stepc"><div class="n">3</div><b>تابع طلبك</b><p>تابع حالة الطلب لحظة بلحظة، وادفع إلكترونيًا أو نقدًا، وقيّم الخدمة.</p></div>
+    <div class="stepc"><div class="n">3</div><b>تابع طلبك</b><p>تابع حالة الطلب لحظيًا، وادفع إلكترونيًا أو نقدًا، وقيّم الخدمة.</p></div>
   </div>
 </div></section>
 
@@ -126,32 +174,62 @@
   <h2>لماذا فيلفانا</h2>
   <p class="sub">خدمة موثوقة من البداية للنهاية</p>
   <div class="grid">
-    <div class="feat"><div class="i">✅</div><b>مزوّدون معتمدون</b><small>يُراجع كل مزوّد ومستنداته قبل الاعتماد.</small></div>
-    <div class="feat"><div class="i">💳</div><b>دفع مرن</b><small>إلكتروني عبر مدى والبطاقات و Apple Pay، أو نقدًا.</small></div>
-    <div class="feat"><div class="i">🔔</div><b>تتبع وإشعارات</b><small>تابع طلبك وحالة الدفع والفاتورة لحظيًا.</small></div>
-    <div class="feat"><div class="i">🛡️</div><b>موافقة على السعر</b><small>في خدمات المعاينة، لا يبدأ العمل إلا بعد موافقتك على السعر.</small></div>
+    <div class="feat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><b>مزوّدون معتمدون</b><small>يُراجع كل مزوّد ومستنداته قبل الاعتماد.</small></div>
+    <div class="feat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><b>دفع مرن</b><small>إلكتروني عبر مدى والبطاقات و Apple Pay، أو نقدًا.</small></div>
+    <div class="feat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9a6 6 0 0112 0c0 7 3 7 3 9H3c0-2 3-2 3-9"/></svg><b>تتبع وإشعارات</b><small>تابع طلبك وحالة الدفع والفاتورة لحظيًا.</small></div>
+    <div class="feat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg><b>موافقة على السعر</b><small>في خدمات المعاينة، لا يبدأ العمل إلا بعد موافقتك على السعر.</small></div>
   </div>
 </div></section>
 
-<section class="ctaband" id="companies"><div class="wrap">
+<section class="section" id="companies"><div class="wrap">
+  <h2>خدمات الشركات</h2>
+  <p class="sub">عقود صيانة وتشغيل ولوجستية وإدارية للمنشآت — اترك بياناتك وسيتواصل معك فريقنا</p>
+  <div class="form">
+    <div class="row"><div><label>اسم الشركة</label><input placeholder="اسم المنشأة"></div><div><label>اسم المسؤول</label><input placeholder="الاسم"></div></div>
+    <div class="row"><div><label>الجوال</label><input dir="ltr" placeholder="05XXXXXXXX"></div><div><label>الخدمة المطلوبة</label>
+      <select><option>عقود خدمات السيارات</option><option>عقود النظافة والتشغيل</option><option>الخدمات اللوجستية</option><option>الخدمات الإدارية والموارد البشرية</option><option>أخرى</option></select></div></div>
+    <label>تفاصيل الطلب</label><textarea rows="3" placeholder="صف احتياج منشأتك..."></textarea>
+    <button class="btn btn-blue" style="width:100%">إرسال طلب التواصل</button>
+  </div>
+</div></section>
+
+<section class="ctaband" id="join"><div class="wrap">
   <div class="ctacard">
     <h3>هل أنت مزوّد خدمة؟</h3>
     <p>انضم إلى فيلفانا، استقبل الطلبات في منطقتك، وأدِر أعمالك وأرباحك من التطبيق.</p>
-    <a class="btn btn-gold">سجّل كمقدم خدمة</a>
+    <a class="btn btn-gold" href="#">سجّل كمقدم خدمة</a>
   </div>
-  <div class="ctacard">
-    <h3>خدمات الشركات</h3>
-    <p>عقود صيانة وخدمات تشغيل ولوجستية وإدارية للمنشآت. اترك بياناتك وسيتواصل معك فريقنا.</p>
-    <a class="btn btn-blue" style="background:var(--blue)">تواصل معنا</a>
+  <div class="ctacard" id="support">
+    <h3>الدعم والمساعدة</h3>
+    <p>لأي استفسار أو شكوى، تواصل معنا عبر واتساب أو البريد، أو من داخل التطبيق.</p>
+    <a class="btn btn-blue" style="background:var(--blue)" href="https://wa.me/966507137313">واتساب الدعم</a>
   </div>
 </div></section>
 
-<footer><div class="wrap">
-  <div><img class="logo" src="brand/velvana-logo-dark.svg" alt="velvana"></div>
-  <div>
-    <div>مجموعة فيلفانا أوتو كير لخدمات الأعمال · الرقم الموحد 7055204700 · المملكة العربية السعودية</div>
-    <div class="en">Velvana Auto care Group Business Services · © 2026</div>
+<footer>
+  <div class="top wrap">
+    <div>
+      <img class="logo" src="brand/velvana-logo-dark.svg" alt="velvana">
+      <div class="li">مجموعة فيلفانا أوتو كير لخدمات الأعمال</div>
+      <div class="li">الرقم الموحد: <span class="ltr">700 520 4700</span></div>
+      <div class="li">المملكة العربية السعودية</div>
+      <div class="en" style="font-size:12px;margin-top:6px">Velvana Auto care Group Business Services</div>
+    </div>
+    <div>
+      <h4>تواصل معنا</h4>
+      <a href="https://wa.me/966507137313">واتساب: <span class="ltr">+966 50 713 7313</span></a>
+      <a href="tel:+966507137313">الجوال: <span class="ltr">+966 50 713 7313</span></a>
+      <a href="mailto:info@velvana.sa">البريد: <span class="ltr">info@velvana.sa</span></a>
+      <div class="social"><span>X</span><span>IG</span><span>in</span><span>▶</span></div>
+    </div>
+    <div>
+      <h4>روابط</h4>
+      <a href="#pkgs">الخدمات</a><a href="#companies">للشركات</a>
+      <a href="#">الشروط والأحكام</a><a href="#">سياسة الخصوصية</a>
+      <a href="#">سياسة الإلغاء والاسترجاع</a>
+    </div>
   </div>
-</div></footer>
+  <div class="bottom"><div class="wrap"><span>© 2026 جميع الحقوق محفوظة — فيلفانا</span><span class="en">© 2026 Velvana</span></div></div>
+</footer>
 </body>
 </html>

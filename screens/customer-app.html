@@ -229,7 +229,7 @@
       </div>
       <div class="scroll pad">
         <h3>رمز التحقق</h3>
-        <p class="muted" style="font-size:13px">أدخل الرمز المكوّن من 6 أرقام المرسل إلى <b style="color:var(--navy)">+966 5X XXX XXXX</b></p>
+        <p class="muted" style="font-size:13px">أدخل الرمز المكوّن من 6 أرقام المرسل إلى <b class="ltr" style="color:var(--navy);direction:ltr;unicode-bidi:plaintext">+966 5X XXX XXXX</b></p>
         <div class="otp"><input value="4"><input value="1"><input value="8"><input value=""><input value=""><input value=""></div>
         <p class="muted center" style="font-size:12px">إعادة الإرسال خلال 00:54</p>
         <a class="btn btn-primary" style="margin-top:20px" data-goto="home">تأكيد</a>
@@ -286,7 +286,7 @@
     <!-- SERVICE -->
     <section class="screen" id="service">
       <div class="status"><span>9:41</span><span>●●● ⌁ ▮</span></div>
-      <div class="appbar" style="position:absolute;z-index:5;background:transparent"><button class="iconbtn back" data-goto="sector">→</button></div>
+      <div class="appbar" style="position:absolute;z-index:5;background:transparent;top:28px"><button class="iconbtn back" data-goto="sector">→</button></div>
       <div class="scroll" style="padding-top:0">
         <div class="hero"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13l2-5a3 3 0 013-2h8a3 3 0 013 2l2 5v6h-3v-2H6v2H3zM6.5 16a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm11 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg></div>
         <div class="pad">
@@ -332,7 +332,7 @@
           <div class="row"><div class="input grow">غدًا — السبت</div><div class="input grow">10:00 ص</div></div>
         </div>
         <div class="field"><label>طريقة الدفع</label>
-          <div class="seg"><div class="on">عند الإنجاز</div><div>إلكتروني</div></div>
+          <div class="seg"><div class="on">نقدًا عند الإنجاز</div><div>إلكتروني</div></div>
         </div>
       </div>
       <div style="position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px">
@@ -350,7 +350,7 @@
           <div class="ir"><span class="muted">نوع العمل</span><b>خدش / بقعة دهان</b></div>
           <div class="ir"><span class="muted">المكان</span><b>زيارة لموقعي</b></div>
           <div class="ir"><span class="muted">الموعد</span><b>السبت 10:00 ص</b></div>
-          <div class="ir" style="border:0"><span class="muted">الدفع</span><b>عند الإنجاز</b></div>
+          <div class="ir" style="border:0"><span class="muted">الدفع</span><b>نقدًا عند الإنجاز</b></div>
         </div>
         <div class="card" style="background:#FEF8EC;border-color:#F0E0BE">
           <b style="font-size:13px;color:#8a6a16">💡 خدمة بعرض سعر</b>
@@ -365,9 +365,9 @@
     <!-- TRACKING -->
     <section class="screen" id="tracking">
       <div class="status"><span>9:41</span><span>●●● ⌁ ▮</span></div>
-      <div class="appbar"><button class="iconbtn back" data-goto="orders">→</button><h2>الطلب ENY-2611-000142</h2></div>
+      <div class="appbar"><button class="iconbtn back" data-goto="orders">→</button><h2>الطلب VLV-2611-000142</h2></div>
       <div class="scroll pad">
-        <span class="chip go" style="margin-bottom:12px">في الطريق إليك</span>
+        <span class="chip new" style="margin-bottom:12px">بانتظار موافقتك على السعر</span>
         <div class="card" style="margin-bottom:12px">
           <div class="prov">
             <div class="av">أ م</div>
@@ -379,12 +379,19 @@
           <div class="tl">
             <div class="n done"><b>تم استلام الطلب</b><br><small>10:02 ص</small></div>
             <div class="n done"><b>تم تعيين مقدم الخدمة</b><br><small>10:08 ص</small></div>
-            <div class="n done"><b>تمت الموافقة على السعر (320 ر.س)</b><br><small>10:21 ص</small></div>
-            <div class="n cur"><b>مقدم الخدمة في الطريق</b><br><small>الآن</small></div>
-            <div class="n"><b>بدء التنفيذ</b></div>
+            <div class="n done"><b>المزوّد في الطريق إليك</b><br><small>10:14 ص</small></div>
+            <div class="n done"><b>وصل وعايَن الحالة</b><br><small>10:36 ص</small></div>
+            <div class="n cur"><b>أرسل السعر (320 ر.س) — بانتظار موافقتك</b><br><small>الآن</small></div>
+            <div class="n"><b>تنفيذ الخدمة</b></div>
             <div class="n"><b>اكتمال الخدمة وإصدار الفاتورة</b></div>
           </div>
         </div>
+        <p class="muted" style="font-size:12px;margin:10px 2px">خدمة في محل المزوّد؟ لا تظهر خطوتا «في الطريق» و«الوصول»، ويبدأ المسار من الحضور للمحل.</p>
+      </div>
+      <div style="position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px">
+        <a class="btn btn-primary" data-goto="quote">عرض السعر والموافقة</a>
+        <a class="btn btn-ghost" style="margin-top:10px;color:var(--maroon);border-color:var(--maroon)" data-goto="orders">إلغاء الطلب</a>
+        <p class="muted center" style="font-size:11px;margin-top:8px">الإلغاء مجاني قبل بدء التنفيذ، وبعده تُطبّق سياسة الإلغاء.</p>
       </div>
     </section>
 
@@ -417,10 +424,10 @@
       <div class="scroll pad">
         <div class="card">
           <div class="center" style="margin-bottom:10px"><img src="brand/velvana-logo-light.svg" style="height:26px"></div>
-          <div class="ir"><span class="muted">رقم الفاتورة</span><b>INV-000142</b></div>
-          <div class="ir"><span class="muted">الخدمة</span><b>السمكرة والدهان</b></div>
-          <div class="ir"><span class="muted">قيمة الخدمة</span><b>320.00 ر.س</b></div>
-          <div class="ir total"><span>الإجمالي</span><span>320.00 ر.س</span></div>
+          <div class="ir"><span class="muted">رقم الفاتورة</span><b>INV-000120</b></div>
+          <div class="ir"><span class="muted">الخدمة</span><b>غسيل السيارة</b></div>
+          <div class="ir"><span class="muted">قيمة الخدمة</span><b>80.00 ر.س</b></div>
+          <div class="ir total"><span>الإجمالي</span><span>80.00 ر.س</span></div>
         </div>
         <div style="margin-top:14px">
           <label style="font-size:13px;font-weight:700;color:var(--navy);display:block;margin-bottom:8px">طريقة الدفع</label>
@@ -428,7 +435,7 @@
         </div>
       </div>
       <div style="position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px">
-        <a class="btn btn-primary" data-goto="rating">ادفع 320 ر.س</a>
+        <a class="btn btn-primary" data-goto="rating">ادفع 80 ر.س</a>
       </div>
     </section>
 
@@ -459,16 +466,16 @@
       <div class="scroll" style="padding-top:12px">
         <div class="seg" style="margin:0 16px 12px"><div class="on">الحالية</div><div>المنجزة</div><div>الملغاة</div></div>
         <div class="card" style="margin:0 16px 10px" data-goto="tracking">
-          <div class="row" style="justify-content:space-between"><b style="color:var(--navy)">السمكرة والدهان</b><span class="chip go">في الطريق</span></div>
-          <small class="muted">ENY-2611-000142 · اليوم 10:02 ص</small>
-        </div>
-        <div class="card" style="margin:0 16px 10px" data-goto="quote">
-          <div class="row" style="justify-content:space-between"><b style="color:var(--navy)">الميكانيكا</b><span class="chip new">بانتظار موافقتك على السعر</span></div>
-          <small class="muted">ENY-2611-000141 · اليوم 9:40 ص</small>
+          <div class="row" style="justify-content:space-between"><b style="color:var(--navy)">السمكرة والدهان</b><span class="chip new">بانتظار موافقتك على السعر</span></div>
+          <small class="muted">VLV-2611-000142 · اليوم 10:02 ص</small>
         </div>
         <div class="card" style="margin:0 16px 10px" data-goto="invoice">
           <div class="row" style="justify-content:space-between"><b style="color:var(--navy)">غسيل السيارة</b><span class="chip ok">مكتملة · بانتظار الدفع</span></div>
-          <small class="muted">ENY-2610-000120 · أمس</small>
+          <small class="muted">VLV-2610-000120 · أمس</small>
+        </div>
+        <div class="card" style="margin:0 16px 10px" data-goto="rating">
+          <div class="row" style="justify-content:space-between"><b style="color:var(--navy)">الكفرات</b><span class="chip ok">مكتملة</span></div>
+          <small class="muted">VLV-2610-000110 · 28 نوفمبر</small>
         </div>
       </div>
       <div class="tabbar">
@@ -485,7 +492,7 @@
       <div class="appbar"><button class="iconbtn back" data-goto="home">→</button><h2>الإشعارات</h2></div>
       <div class="scroll" style="padding-top:12px">
         <div class="srv" style="cursor:default" data-goto="quote"><div class="th" style="color:var(--warn)">💰</div><div class="mid"><b>وصل سعر خدمتك</b><small>السمكرة والدهان — بانتظار موافقتك على 320 ر.س</small></div></div>
-        <div class="srv" style="cursor:default" data-goto="tracking"><div class="th" style="color:var(--blue)">🚗</div><div class="mid"><b>مقدم الخدمة في الطريق</b><small>الطلب ENY-2611-000142</small></div></div>
+        <div class="srv" style="cursor:default" data-goto="tracking"><div class="th" style="color:var(--blue)">🚗</div><div class="mid"><b>تم تعيين مقدم الخدمة لطلبك</b><small>السمكرة والدهان — VLV-2611-000142</small></div></div>
         <div class="srv" style="cursor:default" data-goto="invoice"><div class="th" style="color:var(--ok)">🧾</div><div class="mid"><b>فاتورتك جاهزة</b><small>غسيل السيارة — 80 ر.س</small></div></div>
       </div>
     </section>
@@ -504,6 +511,7 @@
           <div class="ir" style="border-bottom:1px solid var(--line)">📍 عناويني</div>
           <div class="ir" style="border-bottom:1px solid var(--line)">💳 طرق الدفع</div>
           <div class="ir" style="border-bottom:1px solid var(--line)">🧾 فواتيري</div>
+          <div class="ir" style="border-bottom:1px solid var(--line)">💬 الدعم والشكاوى</div>
           <div class="ir" style="border-bottom:1px solid var(--line)">📄 الشروط والسياسات</div>
           <div class="ir" style="border:0;color:var(--maroon)">🗑️ حذف الحساب</div>
         </div>
