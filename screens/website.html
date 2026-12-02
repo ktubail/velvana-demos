@@ -111,9 +111,9 @@ img.pic{width:58%;height:58%;object-fit:contain}
 <body>
 <div class="banner">نموذج تجريبي للموقع الإلكتروني — الهوية المعتمدة v2.0 · نفس مسار الطلب متاح أيضًا على بوابة العميل في الويب</div>
 
-<header><div class="wrap">
-  <img class="logo" src="brand/velvana-logo-light.svg" alt="velvana فيلفانا">
-  <nav><a href="about.html">من نحن</a><a href="#pkgs">الخدمات</a><a href="#how">كيف تعمل</a><a href="#companies">للشركات</a><a href="#support">الدعم</a></nav>
+<header id="top"><div class="wrap">
+  <a href="#top" aria-label="الرئيسية"><img class="logo" src="brand/velvana-logo-light.svg" alt="velvana فيلفانا"></a>
+  <nav><a href="#top">الرئيسية</a><a href="about.html">من نحن</a><a href="#pkgs">الخدمات</a><a href="#how">كيف تعمل</a><a href="#companies">للشركات</a><a href="#support">الدعم</a></nav>
   <div class="hdr-actions">
     <a class="btn btn-ghostb" style="padding:9px 18px" href="#">بوابة مقدمي الخدمة</a>
     <a class="btn btn-blue" style="padding:9px 18px" href="#">دخول العميل</a>
@@ -187,27 +187,29 @@ img.pic{width:58%;height:58%;object-fit:contain}
   <img src="images/scene-corporate.jpeg" alt="خدمات الشركات" style="width:100%;max-height:300px;object-fit:cover;border-radius:18px;margin-bottom:28px">
   <h2>خدمات الشركات</h2>
   <p class="sub">عقود صيانة وتشغيل ولوجستية وإدارية للمنشآت — اترك بياناتك وسيتواصل معك فريقنا</p>
-  <div class="form">
+  <div class="form" id="coForm">
     <div class="row"><div><label>اسم الشركة</label><input placeholder="اسم المنشأة"></div><div><label>اسم المسؤول</label><input placeholder="الاسم"></div></div>
     <div class="row"><div><label>الجوال</label><input dir="ltr" placeholder="05XXXXXXXX"></div><div><label>الخدمة المطلوبة</label>
       <select><option>عقود خدمات السيارات</option><option>عقود النظافة والتشغيل</option><option>الخدمات اللوجستية</option><option>الخدمات الإدارية والموارد البشرية</option><option>أخرى</option></select></div></div>
     <label>تفاصيل الطلب</label><textarea rows="3" placeholder="صف احتياج منشأتك..."></textarea>
-    <button class="btn btn-blue" style="width:100%">إرسال طلب التواصل</button>
+    <button class="btn btn-blue" style="width:100%" onclick="done('coForm','coOk')">إرسال طلب التواصل</button>
   </div>
+  <div id="coOk" class="form" style="display:none;text-align:center"><img src="icons/light/trust-price.png" alt="" style="width:46px;margin-bottom:10px"><b style="display:block;font-size:18px">تم إرسال طلبك بنجاح</b><p class="muted" style="margin-top:6px">سيتواصل معك فريق فيلفانا قريبًا. شكرًا لثقتك.</p></div>
 </div></section>
 
 <section class="section" id="provider-register" style="background:var(--bg)"><div class="wrap">
   <h2>سجّل كمقدم خدمة</h2>
   <p class="sub">انضم إلى فيلفانا واستقبل الطلبات في منطقتك — سجّل بياناتك ويراجعها فريقنا ثم يُفعّل حسابك</p>
-  <div class="form">
+  <div class="form" id="pvForm">
     <div class="row"><div><label>اسم المنشأة / الاسم التجاري</label><input placeholder="الاسم التجاري أو الاسم"></div><div><label>الجوال</label><input dir="ltr" placeholder="05XXXXXXXX"></div></div>
     <div class="row"><div><label>المدينة</label><select><option>جدة</option><option>الرياض</option><option>أخرى</option></select></div>
       <div><label>طريقة تقديم الخدمة</label><select><option>زيارة لموقع العميل</option><option>في محل المزوّد</option><option>الاثنتان</option></select></div></div>
     <label>الخدمات التي تقدّمها</label><input placeholder="مثال: غسيل السيارة، السمكرة، صيانة الكهرباء...">
     <label>ملاحظات (اختياري)</label><textarea rows="2" placeholder="نبذة عن خبرتك أو منشأتك..."></textarea>
-    <button class="btn btn-gold" style="width:100%">إرسال طلب التسجيل</button>
+    <button class="btn btn-gold" style="width:100%" onclick="done('pvForm','pvOk')">إرسال طلب التسجيل</button>
     <p class="muted center" style="font-size:12px;margin:12px 0 0">يمكنك إكمال رفع المستندات والاتفاقية من تطبيق مقدم الخدمة بعد التسجيل.</p>
   </div>
+  <div id="pvOk" class="form" style="display:none;text-align:center"><img src="icons/light/trust-verified.png" onerror="this.style.display='none'" alt="" style="width:46px;margin-bottom:10px"><b style="display:block;font-size:18px">تم استلام طلب التسجيل</b><p class="muted" style="margin-top:6px">سيراجع فريق فيلفانا بياناتك ويُفعّل حسابك ثم نبلغك. شكرًا لانضمامك.</p></div>
 </div></section>
 
 <section class="ctaband" id="join"><div class="wrap">
@@ -248,5 +250,6 @@ img.pic{width:58%;height:58%;object-fit:contain}
   </div>
   <div class="bottom"><div class="wrap"><span>© 2026 جميع الحقوق محفوظة — فيلفانا</span><span class="en">© 2026 Velvana</span></div></div>
 </footer>
+<script>function done(f,ok){var e=document.getElementById(f);if(e)e.style.display="none";var o=document.getElementById(ok);if(o){o.style.display="block";o.scrollIntoView({behavior:"smooth",block:"center"});}}</script>
 </body>
 </html>

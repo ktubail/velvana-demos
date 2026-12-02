@@ -18,7 +18,7 @@
   header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:30}
   header .wrap{display:flex;align-items:center;gap:18px;height:72px}
   header .logo{height:34px}
-  header nav{display:flex;gap:22px;margin-right:auto;font-weight:700;font-size:15px;color:#33415c}
+  header nav{display:flex;gap:22px;margin-inline:auto;font-weight:700;font-size:15px;color:#33415c}
   header nav a:hover,header nav a.on{color:var(--blue)}
   .burger{display:none;margin-right:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;width:42px;height:42px;font-size:20px}
   .mnav{display:none;flex-direction:column;background:#fff;border-bottom:1px solid var(--line);padding:8px 24px 14px}
@@ -54,7 +54,7 @@
   .vm .c{border-radius:20px;padding:28px;color:#fff;position:relative;min-height:200px}
   .vm .c .n{position:absolute;top:22px;left:24px;font-family:"Montserrat";opacity:.5;font-size:20px}
   .vm .c svg{stroke:#fff;width:30px;height:30px;margin-bottom:12px}
-  .vm .c h3{font-size:22px;font-weight:800;margin-bottom:8px}
+  .vm .c h3{font-size:22px;font-weight:800;margin-bottom:8px;text-align:center}
   .vm .c p{font-size:15px;color:rgba(255,255,255,.9)}
   .vm .vision{background:var(--navy)}
   .vm .mission{background:var(--blue)}
@@ -67,7 +67,7 @@
   @media(min-width:560px) and (max-width:820px){.g3{grid-template-columns:1fr 1fr}}
   .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
   .card svg{margin-bottom:12px}
-  .card b{display:block;color:var(--navy);font-size:16px;margin-bottom:4px}
+  .card b{display:block;color:var(--navy);font-size:16px;margin-bottom:4px;text-align:center}
   .card p{color:var(--muted);font-size:14px}
   .editnote{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 
@@ -88,8 +88,8 @@
 <div class="banner">نموذج تجريبي — صفحة «من نحن» بالهوية المعتمدة v2.0</div>
 
 <header><div class="wrap">
-  <img class="logo" src="brand/velvana-logo-light.svg" alt="velvana فيلفانا">
-  <nav><a class="on" href="about.html">من نحن</a><a href="website.html#pkgs">الخدمات</a><a href="website.html#how">كيف تعمل</a><a href="website.html#companies">للشركات</a></nav>
+  <a href="website.html" aria-label="الرئيسية"><img class="logo" src="brand/velvana-logo-light.svg" alt="velvana فيلفانا"></a>
+  <nav><a href="website.html">الرئيسية</a><a class="on" href="about.html">من نحن</a><a href="website.html#pkgs">الخدمات</a><a href="website.html#how">كيف تعمل</a><a href="website.html#companies">للشركات</a></nav>
   <button class="burger" onclick="document.getElementById('mnav').classList.toggle('open')">☰</button>
 </div></header>
 <div class="mnav" id="mnav">
@@ -130,11 +130,11 @@
   <h2 class="h2">رؤيتنا ورسالتنا</h2>
   <div class="sub">طموح نعمل من أجله.. ورسالة نلتزم بها</div>
   <div class="vm">
-    <div class="c vision"><span class="n">01</span>
+    <div class="c vision">
       <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
       <h3>رؤيتنا</h3><p>أن تكون فيلفانا منصة رقمية رائدة وموثوقة، والوجهة المفضلة للوصول إلى الخدمات المتنوعة للأفراد والمنشآت، وفق معايير الجودة والسهولة والموثوقية.</p>
     </div>
-    <div class="c mission"><span class="n">02</span>
+    <div class="c mission">
       <svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-7-8-3Z"/></svg>
       <h3>رسالتنا</h3><p>تقديم تجربة رقمية سهلة وموثوقة تربط العملاء بمقدمي الخدمات، وتعزز الجودة والشفافية والشراكات المستدامة، وتحقق قيمة لجميع الأطراف.</p>
     </div>
