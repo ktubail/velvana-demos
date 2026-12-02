@@ -23,7 +23,7 @@
   header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:30}
   header .wrap{display:flex;align-items:center;gap:18px;height:72px}
   header .logo{height:34px}
-  header nav{display:flex;gap:24px;margin-right:auto;font-weight:700;font-size:15px;color:#33415c}
+  header nav{display:flex;gap:24px;margin-inline:auto;font-weight:700;font-size:15px;color:#33415c}
   header nav a:hover{color:var(--blue)}
   .hdr-actions{display:flex;gap:10px}
   .burger{display:none;margin-right:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;width:42px;height:42px;cursor:pointer;font-size:20px}
@@ -115,16 +115,16 @@ img.pic{width:58%;height:58%;object-fit:contain}
   <a href="#top" aria-label="الرئيسية"><img class="logo" src="brand/velvana-logo-light.svg" alt="velvana فيلفانا"></a>
   <nav><a href="#top">الرئيسية</a><a href="about.html">من نحن</a><a href="#pkgs">الخدمات</a><a href="#how">كيف تعمل</a><a href="#companies">للشركات</a><a href="#support">الدعم</a></nav>
   <div class="hdr-actions">
-    <a class="btn btn-ghostb" style="padding:9px 18px" href="#">بوابة مقدمي الخدمة</a>
-    <a class="btn btn-blue" style="padding:9px 18px" href="#">دخول العميل</a>
+    <a class="btn btn-ghostb" style="padding:9px 18px" href="provider-app.html">بوابة مقدمي الخدمة</a>
+    <a class="btn btn-blue" style="padding:9px 18px" href="customer-app.html">دخول العميل</a>
   </div>
   <button class="burger" onclick="document.getElementById('mnav').classList.toggle('open')">☰</button>
 </div></header>
 <div class="mnav" id="mnav">
   <a href="#pkgs">الخدمات</a><a href="#how">كيف تعمل</a><a href="about.html">من نحن</a>
   <a href="#companies">للشركات</a><a href="#support">الدعم</a>
-  <a class="btn btn-ghostb" href="#">بوابة مقدمي الخدمة</a>
-  <a class="btn btn-blue" href="#">دخول العميل</a>
+  <a class="btn btn-ghostb" href="provider-app.html">بوابة مقدمي الخدمة</a>
+  <a class="btn btn-blue" href="customer-app.html">دخول العميل</a>
 </div>
 
 <section class="hero"><div class="wrap">
@@ -285,6 +285,7 @@ img.pic{width:58%;height:58%;object-fit:contain}
   <div class="top"><button class="bk" onclick="flowBack()">→</button><h2 id="flowTitle"></h2></div>
   <div class="wrap2">
     <div id="svcView">
+      <img id="pkgBanner" alt="" style="display:none;width:100%;max-height:220px;object-fit:cover;border-radius:16px;margin-bottom:16px">
       <p class="crumbs" id="crumb1"></p>
       <div id="svcList"></div>
     </div>
@@ -319,6 +320,7 @@ var CAT={
 var DISTRICTS={"جدة":["الروضة","السلامة","الحمراء","النعيم","الصفا","الزهراء","البوادي","المرجان"],"الرياض":["العليا","النخيل","الملقا","الياسمين","الربيع","قرطبة","الملز","النرجس"]};
 function openPkg(k){var c=CAT[k];if(!c)return;document.getElementById("flowTitle").textContent=c.t;
  document.getElementById("crumb1").textContent="الرئيسية › الخدمات › "+c.t;
+ var IMG={home:"images/scene-home.jpeg",car:"images/scene-car.jpeg",events:"images/scene-events.jpeg",companies:"images/scene-corporate.jpeg"}[k];var bn=document.getElementById("pkgBanner");if(IMG){bn.src=IMG;bn.style.display="block";}else{bn.style.display="none";}
  var h="";for(var i=0;i<c.s.length;i++){h+='<div class="svc" onclick="openOrder(\''+k+'\','+i+')"><div class="n"><img src="icons/dark/package-'+({home:"home",car:"car",events:"events",women:"women",companies:"company"}[k])+'.png" onerror="this.style.display=\'none\'" alt=""></div><div><b>'+c.s[i]+'</b><small>اضغط لطلب الخدمة</small></div><span class="go">‹</span></div>';}
  document.getElementById("svcList").innerHTML=h;
  document.getElementById("svcView").style.display="block";document.getElementById("orderView").style.display="none";
