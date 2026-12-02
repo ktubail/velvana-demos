@@ -144,11 +144,11 @@ img.pic{width:58%;height:58%;object-fit:contain}
   <h2>باقات الخدمات</h2>
   <p class="sub">خمس باقات و45 خدمة يقدّمها مزوّدون معتمدون — اضغط الباقة لعرض خدماتها</p>
   <div class="pkgs">
-    <a class="pkg" href="#services"><div class="ic" style="background:var(--blue)"><img class="pic" src="icons/dark/package-home.png" alt=""></div><b>المنزل</b><small>6 خدمات</small></a>
-    <a class="pkg" href="#services"><div class="ic" style="background:var(--navy)"><img class="pic" src="icons/dark/package-car.png" alt=""></div><b>السيارة</b><small>10 خدمات</small></a>
-    <a class="pkg" href="#services"><div class="ic" style="background:var(--gold)"><img class="pic" src="icons/on-gold/package-events.png" alt=""></div><b>المناسبات والفعاليات</b><small>17 خدمة</small></a>
-    <a class="pkg" href="#services"><div class="ic" style="background:var(--maroon)"><img class="pic" src="icons/dark/package-women.png" alt=""></div><b>الخدمات النسائية</b><small>4 خدمات</small></a>
-    <a class="pkg" href="#companies"><div class="ic" style="background:#33415c"><img class="pic" src="icons/dark/package-company.png" alt=""></div><b>الشركات</b><small>8 خدمات — عقود</small></a>
+    <a class="pkg" href="javascript:void(0)" onclick="openPkg('home')"><div class="ic" style="background:var(--blue)"><img class="pic" src="icons/dark/package-home.png" alt=""></div><b>المنزل</b><small>6 خدمات</small></a>
+    <a class="pkg" href="javascript:void(0)" onclick="openPkg('car')"><div class="ic" style="background:var(--navy)"><img class="pic" src="icons/dark/package-car.png" alt=""></div><b>السيارة</b><small>10 خدمات</small></a>
+    <a class="pkg" href="javascript:void(0)" onclick="openPkg('events')"><div class="ic" style="background:var(--gold)"><img class="pic" src="icons/on-gold/package-events.png" alt=""></div><b>المناسبات والفعاليات</b><small>17 خدمة</small></a>
+    <a class="pkg" href="javascript:void(0)" onclick="openPkg('women')"><div class="ic" style="background:var(--maroon)"><img class="pic" src="icons/dark/package-women.png" alt=""></div><b>الخدمات النسائية</b><small>4 خدمات</small></a>
+    <a class="pkg" href="javascript:void(0)" onclick="openPkg('companies')"><div class="ic" style="background:#33415c"><img class="pic" src="icons/dark/package-company.png" alt=""></div><b>الشركات</b><small>8 خدمات — عقود</small></a>
   </div>
 </div></section>
 
@@ -188,8 +188,8 @@ img.pic{width:58%;height:58%;object-fit:contain}
   <h2>خدمات الشركات</h2>
   <p class="sub">عقود صيانة وتشغيل ولوجستية وإدارية للمنشآت — اترك بياناتك وسيتواصل معك فريقنا</p>
   <div class="form" id="coForm">
-    <div class="row"><div><label>اسم الشركة</label><input placeholder="اسم المنشأة"></div><div><label>اسم المسؤول</label><input placeholder="الاسم"></div></div>
-    <div class="row"><div><label>الجوال</label><input dir="ltr" placeholder="05XXXXXXXX"></div><div><label>الخدمة المطلوبة</label>
+    <div class="row"><div><label>اسم الشركة *</label><input required placeholder="اسم المنشأة"></div><div><label>اسم المسؤول *</label><input required placeholder="الاسم"></div></div>
+    <div class="row"><div><label>الجوال *</label><input required type="tel" pattern="05[0-9]{8}" dir="ltr" placeholder="05XXXXXXXX"></div><div><label>الخدمة المطلوبة</label>
       <select><option>عقود خدمات السيارات</option><option>عقود النظافة والتشغيل</option><option>الخدمات اللوجستية</option><option>الخدمات الإدارية والموارد البشرية</option><option>أخرى</option></select></div></div>
     <label>تفاصيل الطلب</label><textarea rows="3" placeholder="صف احتياج منشأتك..."></textarea>
     <button class="btn btn-blue" style="width:100%" onclick="done('coForm','coOk')">إرسال طلب التواصل</button>
@@ -201,10 +201,10 @@ img.pic{width:58%;height:58%;object-fit:contain}
   <h2>سجّل كمقدم خدمة</h2>
   <p class="sub">انضم إلى فيلفانا واستقبل الطلبات في منطقتك — سجّل بياناتك ويراجعها فريقنا ثم يُفعّل حسابك</p>
   <div class="form" id="pvForm">
-    <div class="row"><div><label>اسم المنشأة / الاسم التجاري</label><input placeholder="الاسم التجاري أو الاسم"></div><div><label>الجوال</label><input dir="ltr" placeholder="05XXXXXXXX"></div></div>
+    <div class="row"><div><label>اسم المنشأة / الاسم التجاري *</label><input required placeholder="الاسم التجاري أو الاسم"></div><div><label>الجوال *</label><input required type="tel" pattern="05[0-9]{8}" dir="ltr" placeholder="05XXXXXXXX"></div></div>
     <div class="row"><div><label>المدينة</label><select><option>جدة</option><option>الرياض</option><option>أخرى</option></select></div>
       <div><label>طريقة تقديم الخدمة</label><select><option>زيارة لموقع العميل</option><option>في محل المزوّد</option><option>الاثنتان</option></select></div></div>
-    <label>الخدمات التي تقدّمها</label><input placeholder="مثال: غسيل السيارة، السمكرة، صيانة الكهرباء...">
+    <label>الخدمات التي تقدّمها *</label><input required placeholder="مثال: غسيل السيارة، السمكرة، صيانة الكهرباء...">
     <label>ملاحظات (اختياري)</label><textarea rows="2" placeholder="نبذة عن خبرتك أو منشأتك..."></textarea>
     <button class="btn btn-gold" style="width:100%" onclick="done('pvForm','pvOk')">إرسال طلب التسجيل</button>
     <p class="muted center" style="font-size:12px;margin:12px 0 0">يمكنك إكمال رفع المستندات والاتفاقية من تطبيق مقدم الخدمة بعد التسجيل.</p>
@@ -250,6 +250,102 @@ img.pic{width:58%;height:58%;object-fit:contain}
   </div>
   <div class="bottom"><div class="wrap"><span>© 2026 جميع الحقوق محفوظة — فيلفانا</span><span class="en">© 2026 Velvana</span></div></div>
 </footer>
-<script>function done(f,ok){var e=document.getElementById(f);if(e)e.style.display="none";var o=document.getElementById(ok);if(o){o.style.display="block";o.scrollIntoView({behavior:"smooth",block:"center"});}}</script>
+<script>function done(f,ok){
+  var e=document.getElementById(f); if(!e) return;
+  var bad=[], flds=e.querySelectorAll("[required]");
+  for(var i=0;i<flds.length;i++){var el=flds[i], v=(el.value||"").trim();
+    var ph=el.getAttribute("pattern"); var okp=ph?new RegExp("^"+ph+"$").test(v):true;
+    if(!v||!okp){bad.push(el); el.style.borderColor="#c0392b";} else {el.style.borderColor="";}}
+  var err=document.getElementById(f+"Err");
+  if(bad.length){ if(!err){err=document.createElement("p");err.id=f+"Err";err.style.cssText="color:#c0392b;font-size:13px;margin:8px 0 0;text-align:center";e.appendChild(err);}
+    err.textContent="يرجى تعبئة الحقول المطلوبة (*) بشكل صحيح، والجوال بصيغة 05XXXXXXXX."; bad[0].focus(); return; }
+  if(err)err.remove();
+  e.style.display="none";
+  var o=document.getElementById(ok); if(o){o.style.display="block";o.scrollIntoView({behavior:"smooth",block:"center"});}
+}</script>
+
+<style>
+#flow{display:none;position:fixed;inset:0;background:var(--bg,#EEF2F8);z-index:200;overflow:auto}
+#flow.open{display:block}
+#flow .top{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line,#E2E8F2);display:flex;align-items:center;gap:12px;padding:14px 20px;z-index:2}
+#flow .top .bk{background:var(--navy,#0F2C5E);color:#fff;border:0;width:40px;height:40px;border-radius:12px;font-size:20px;cursor:pointer}
+#flow .top h2{font-size:19px;color:var(--navy,#0F2C5E);margin:0}
+#flow .wrap2{max-width:860px;margin:0 auto;padding:22px 20px 60px}
+#flow .crumbs{color:var(--muted,#6B7688);font-size:13px;margin-bottom:16px}
+#flow .svc{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line,#E2E8F2);border-radius:14px;padding:16px;margin-bottom:10px;cursor:pointer;transition:.12s}
+#flow .svc:hover{border-color:var(--blue,#1E4FA3);transform:translateX(-3px)}
+#flow .svc .n{width:46px;height:46px;border-radius:12px;background:var(--bg,#EEF2F8);display:grid;place-items:center;flex:none}
+#flow .svc .n img{width:26px;height:26px}
+#flow .svc b{color:var(--navy,#0F2C5E);font-size:16px;display:block}
+#flow .svc small{color:var(--muted,#6B7688);font-size:12px}
+#flow .svc .go{margin-right:auto;color:var(--blue,#1E4FA3);font-size:22px}
+#flow .ok2{display:none;text-align:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:40px 24px}
+</style>
+<div id="flow">
+  <div class="top"><button class="bk" onclick="flowBack()">→</button><h2 id="flowTitle"></h2></div>
+  <div class="wrap2">
+    <div id="svcView">
+      <p class="crumbs" id="crumb1"></p>
+      <div id="svcList"></div>
+    </div>
+    <div id="orderView" style="display:none">
+      <p class="crumbs" id="crumb2"></p>
+      <div class="form" id="odForm">
+        <label>الخدمة المطلوبة</label><input id="od_svc" readonly style="background:#f3f6fb;font-weight:700">
+        <div class="row"><div><label>المدينة *</label><select id="od_city" required onchange="fillDistricts()"><option value="">اختر المدينة</option><option>جدة</option><option>الرياض</option></select></div>
+          <div><label>الحي *</label><select id="od_dist" required><option value="">اختر المدينة أولًا</option></select></div></div>
+        <div class="row"><div><label>الاسم *</label><input id="od_name" required placeholder="اسمك"></div>
+          <div><label>الجوال *</label><input id="od_phone" required type="tel" pattern="05[0-9]{8}" dir="ltr" placeholder="05XXXXXXXX"></div></div>
+        <label>العنوان التفصيلي *</label><input id="od_addr" required placeholder="الحي، الشارع، رقم المبنى، أقرب معلم">
+        <div class="row"><div><label>اليوم المفضل</label><input type="date" id="od_date" dir="ltr"></div>
+          <div><label>الوقت المفضل</label><select id="od_time"><option>صباحًا (8–12)</option><option>ظهرًا (12–4)</option><option>مساءً (4–9)</option></select></div></div>
+        <label>وصف الطلب</label><textarea id="od_note" rows="3" placeholder="صف احتياجك بالتفصيل..."></textarea>
+        <label>صور (اختياري)</label><input type="file" accept="image/*" multiple>
+        <p class="muted" style="font-size:12px;margin:8px 0 14px">الخدمات تُقدَّم بنظام «عرض السعر»: يصلك سعر من المزود، ولا يبدأ العمل إلا بعد موافقتك.</p>
+        <button class="btn btn-blue" style="width:100%" onclick="submitOrder()">إرسال الطلب</button>
+      </div>
+      <div class="ok2" id="odOk"><img src="icons/light/trust-price.png" alt="" style="width:50px;margin-bottom:12px"><b style="display:block;font-size:20px;color:var(--navy)">تم استلام طلبك بنجاح</b><p class="muted" style="margin-top:8px">سيصلك عرض سعر من المزود قريبًا، ويمكنك متابعة الطلب من تطبيق العميل. شكرًا لثقتك بفيلفانا.</p><button class="btn btn-ghostb" style="margin-top:18px" onclick="closeFlow()">إغلاق</button></div>
+    </div>
+  </div>
+</div>
+<script>
+var CAT={
+ home:{t:"المنزل",s:["صيانة الكهرباء","السباكة","الترميم","العوازل","خدمات الحديقة","المسبح"]},
+ car:{t:"السيارة",s:["غسيل السيارة","الخدمة على الطريق","كهرباء السيارة","الميكانيكا","السمكرة والدهان","قطع الغيار","سطحات نقل السيارات","الكفرات","البطاريات","التلميع والحماية"]},
+ events:{t:"المناسبات والفعاليات",s:["قاعات المناسبات","الكوش والمداخل والورود","البوفيهات والضيافة","الفرق الشعبية","الاستراحات والمزارع والمخيمات","الخيام والمظلات والمجالس","تأجير الكراسي والطاولات","الإضاءة والصوتيات والشاشات","الحلويات والتورتات","الهدايا والتوزيعات والدعوات","التصوير والتوثيق","الفنانون والدي جي","ترفيه الأطفال","تنظيم وتخطيط المناسبات","سيارات الزفاف ونقل الضيوف","الأمن والاستقبال والمواقف","المؤتمرات والمعارض"]},
+ women:{t:"الخدمات النسائية",s:["التزيين النسائي","العناية بالبشرة","العناية بالشعر","المساج العلاجي"]},
+ companies:{t:"الشركات",s:["عقود خدمات السيارات","صيانة سكن العاملين","عقود النظافة والتشغيل","عقود الخدمات اللوجستية","الخدمات الإدارية والموارد البشرية","تصميم المواقع والتطبيقات","البرامج المحاسبية","الخدمات اللوجستية"]}
+};
+var DISTRICTS={"جدة":["الروضة","السلامة","الحمراء","النعيم","الصفا","الزهراء","البوادي","المرجان"],"الرياض":["العليا","النخيل","الملقا","الياسمين","الربيع","قرطبة","الملز","النرجس"]};
+function openPkg(k){var c=CAT[k];if(!c)return;document.getElementById("flowTitle").textContent=c.t;
+ document.getElementById("crumb1").textContent="الرئيسية › الخدمات › "+c.t;
+ var h="";for(var i=0;i<c.s.length;i++){h+='<div class="svc" onclick="openOrder(\''+k+'\','+i+')"><div class="n"><img src="icons/dark/package-'+({home:"home",car:"car",events:"events",women:"women",companies:"company"}[k])+'.png" onerror="this.style.display=\'none\'" alt=""></div><div><b>'+c.s[i]+'</b><small>اضغط لطلب الخدمة</small></div><span class="go">‹</span></div>';}
+ document.getElementById("svcList").innerHTML=h;
+ document.getElementById("svcView").style.display="block";document.getElementById("orderView").style.display="none";
+ document.getElementById("flow").classList.add("open");document.getElementById("flow").scrollTop=0;document.body.style.overflow="hidden";}
+function openOrder(k,i){var c=CAT[k];var name=c.s[i];
+ if(k==="companies"){closeFlow();location.hash="#companies";return;}
+ document.getElementById("od_svc").value=name;
+ document.getElementById("crumb2").textContent="الرئيسية › "+c.t+" › "+name;
+ document.getElementById("flowTitle").textContent=name;
+ document.getElementById("odForm").style.display="block";document.getElementById("odOk").style.display="none";
+ document.getElementById("svcView").style.display="none";document.getElementById("orderView").style.display="block";
+ document.getElementById("flow").scrollTop=0;}
+function fillDistricts(){var city=document.getElementById("od_city").value;var d=document.getElementById("od_dist");
+ var list=DISTRICTS[city]||[];d.innerHTML='<option value="">اختر الحي</option>'+list.map(function(x){return '<option>'+x+'</option>';}).join("");}
+function submitOrder(){var ids=["od_city","od_dist","od_name","od_phone","od_addr"];var bad=0;
+ for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);var v=(el.value||"").trim();
+  var p=el.getAttribute("pattern");var okp=p?new RegExp("^"+p+"$").test(v):true;
+  if(!v||!okp){el.style.borderColor="#c0392b";bad++;}else{el.style.borderColor="";}}
+ var err=document.getElementById("odErr");
+ if(bad){if(!err){err=document.createElement("p");err.id="odErr";err.style.cssText="color:#c0392b;font-size:13px;margin:8px 0 0;text-align:center";document.getElementById("odForm").appendChild(err);}
+  err.textContent="يرجى تعبئة الحقول المطلوبة (*) بشكل صحيح، والجوال بصيغة 05XXXXXXXX.";return;}
+ if(err)err.remove();
+ document.getElementById("odForm").style.display="none";document.getElementById("odOk").style.display="block";
+ document.getElementById("flow").scrollTop=0;}
+function flowBack(){if(document.getElementById("orderView").style.display!=="none"){document.getElementById("orderView").style.display="none";document.getElementById("svcView").style.display="block";document.getElementById("flow").scrollTop=0;}else{closeFlow();}}
+function closeFlow(){document.getElementById("flow").classList.remove("open");document.body.style.overflow="";}
+</script>
+
 </body>
 </html>
